@@ -104,13 +104,10 @@ const channels = [
   .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 rgb(62 224 143 / .6); animation: live 2s ease-out infinite; }
   @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
 
-  /* Globo centrado en Chile, con el borde inferior desvanecido */
-  .globe-wrap {
-    position: relative; margin-top: 8px; height: 300px; overflow: hidden;
-    mask-image: linear-gradient(#000 55%, transparent); -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  }
-  @media (min-width: 960px) { .globe-wrap { height: 380px; } }
-  .globe { position: absolute; left: 50%; top: 0; translate: -50% 0; width: min(440px, 100%); aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
+  /* Globo centrado en Chile, completo (sin cortes ni desvanecido que dejen un hueco antes del footer) */
+  .globe-wrap { margin-top: 20px; display: flex; justify-content: center; }
+  .globe { display: block; width: min(300px, 100%); aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
+  @media (min-width: 960px) { .globe { width: min(380px, 100%); } }
   .globe:global(.ready) { opacity: 1; }
 
   /* Canales: lista vertical, cada fila con ícono, dato y flecha */

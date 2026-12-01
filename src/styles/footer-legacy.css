@@ -1,7 +1,9 @@
-/* Footer restaurado tal como está en producción (src/components/Footer.astro es idéntico al de main).
-   Ese componente usa variables y fuentes que el rediseño cambió; aquí se le devuelven sus valores
-   originales SOLO al footer y al botón flotante de WhatsApp, para que se vean igual que en mordwave.com.
-   Valores copiados de src/styles/global.css y src/layouts/Layout.astro de la rama main. */
+/* Footer: misma estructura y contenido que en producción (src/components/Footer.astro de main).
+   Aquí se definen sus colores y fuentes, SOLO para el footer y el botón flotante de WhatsApp:
+   - Modo oscuro: los valores originales de producción (se ve igual que en mordwave.com).
+   - Modo claro: fondo gris violáceo suave, textos oscuros y títulos en violeta. Contraste AA verificado
+     sobre #efedf8: texto 15.7:1, enlaces 10.4:1, gris 6.1:1, títulos 6.3:1, íconos 7.3:1.
+   Cambia junto con el selector de tema del resto del sitio. */
 
 /* Mismas fuentes y pesos que producción carga desde Google Fonts (Onest 400–700, JetBrains Mono 400–500) */
 @import '@fontsource/onest/400.css';
@@ -25,13 +27,50 @@ body > .wa-float {
   --font: 'Onest', system-ui, sans-serif;
   --display: 'Bricolage Grotesque', 'Onest', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Colores que antes estaban fijos dentro del footer */
+  --footer-heading: var(--muted);
+  --footer-glow: rgba(123, 92, 255, .22);
+  --footer-icon-bg: rgba(255, 255, 255, .03);
+  --footer-icon-hover-bg: rgba(123, 92, 255, .22);
+  --footer-icon-hover-border: rgba(157, 134, 255, .5);
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.6;
   color: var(--text);
 }
 
-/* Fondo de la página en producción */
+/* Modo claro: por elección del visitante o, si no eligió, por su sistema (igual que el resto del sitio) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) body > footer,
+  :root:not([data-theme='dark']) body > .wa-float {
+    --bg: #efedf8;
+    --line: rgb(24 18 56 / 0.1);
+    --line-2: rgb(24 18 56 / 0.18);
+    --text: #16141f;
+    --muted: #5a566e;
+    --lavender: #4a30c0;
+    --footer-heading: #5537d4;
+    --footer-glow: rgba(109, 79, 240, .12);
+    --footer-icon-bg: rgba(255, 255, 255, .7);
+    --footer-icon-hover-bg: rgba(109, 79, 240, .1);
+    --footer-icon-hover-border: rgba(85, 55, 212, .4);
+  }
+}
+:root[data-theme='light'] body > footer,
+:root[data-theme='light'] body > .wa-float {
+  --bg: #efedf8;
+  --line: rgb(24 18 56 / 0.1);
+  --line-2: rgb(24 18 56 / 0.18);
+  --text: #16141f;
+  --muted: #5a566e;
+  --lavender: #4a30c0;
+  --footer-heading: #5537d4;
+  --footer-glow: rgba(109, 79, 240, .12);
+  --footer-icon-bg: rgba(255, 255, 255, .7);
+  --footer-icon-hover-bg: rgba(109, 79, 240, .1);
+  --footer-icon-hover-border: rgba(85, 55, 212, .4);
+}
+
 body > footer { background: var(--bg); }
 
 /* Contenedor de producción: 1200px de ancho, 24px de margen (16px en celular) */
