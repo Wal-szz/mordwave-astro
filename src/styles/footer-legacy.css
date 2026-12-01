@@ -1,0 +1,83 @@
+/* Footer: misma estructura y contenido que en producción (src/components/Footer.astro de main).
+   Aquí se definen sus colores y fuentes, SOLO para el footer y el botón flotante de WhatsApp:
+   - Modo oscuro: los valores originales de producción (se ve igual que en mordwave.com).
+   - Modo claro: fondo gris violáceo suave, textos oscuros y títulos en violeta. Contraste AA verificado
+     sobre #efedf8: texto 15.7:1, enlaces 10.4:1, gris 6.1:1, títulos 6.3:1, íconos 7.3:1.
+   Cambia junto con el selector de tema del resto del sitio. */
+
+/* Mismas fuentes y pesos que producción carga desde Google Fonts (Onest 400–700, JetBrains Mono 400–500) */
+@import '@fontsource/onest/400.css';
+@import '@fontsource/onest/500.css';
+@import '@fontsource/onest/600.css';
+@import '@fontsource/onest/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+body > footer,
+body > .wa-float {
+  --bg: #0b0a16;
+  --line: rgba(196, 184, 255, 0.11);
+  --line-2: rgba(196, 184, 255, 0.2);
+  --text: #f3f0ff;
+  --muted: #a39cc8;
+  --violet: #7b5cff;
+  --violet-2: #9d86ff;
+  --lavender: #d8d0ff;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: 'Onest', system-ui, sans-serif;
+  --display: 'Bricolage Grotesque', 'Onest', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Colores que antes estaban fijos dentro del footer */
+  --footer-heading: var(--muted);
+  --footer-glow: rgba(123, 92, 255, .22);
+  --footer-icon-bg: rgba(255, 255, 255, .03);
+  --footer-icon-hover-bg: rgba(123, 92, 255, .22);
+  --footer-icon-hover-border: rgba(157, 134, 255, .5);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Modo claro: por elección del visitante o, si no eligió, por su sistema (igual que el resto del sitio) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) body > footer,
+  :root:not([data-theme='dark']) body > .wa-float {
+    --bg: #efedf8;
+    --line: rgb(24 18 56 / 0.1);
+    --line-2: rgb(24 18 56 / 0.18);
+    --text: #16141f;
+    --muted: #5a566e;
+    --lavender: #4a30c0;
+    --footer-heading: #5537d4;
+    --footer-glow: rgba(109, 79, 240, .12);
+    --footer-icon-bg: rgba(255, 255, 255, .7);
+    --footer-icon-hover-bg: rgba(109, 79, 240, .1);
+    --footer-icon-hover-border: rgba(85, 55, 212, .4);
+  }
+}
+:root[data-theme='light'] body > footer,
+:root[data-theme='light'] body > .wa-float {
+  --bg: #efedf8;
+  --line: rgb(24 18 56 / 0.1);
+  --line-2: rgb(24 18 56 / 0.18);
+  --text: #16141f;
+  --muted: #5a566e;
+  --lavender: #4a30c0;
+  --footer-heading: #5537d4;
+  --footer-glow: rgba(109, 79, 240, .12);
+  --footer-icon-bg: rgba(255, 255, 255, .7);
+  --footer-icon-hover-bg: rgba(109, 79, 240, .1);
+  --footer-icon-hover-border: rgba(85, 55, 212, .4);
+}
+
+body > footer { background: var(--bg); }
+
+/* Contenedor de producción: 1200px de ancho, 24px de margen (16px en celular) */
+body > footer > .container { max-width: 1200px; padding: 0 24px; }
+@media (max-width: 720px) {
+  body > footer > .container { padding: 0 16px; }
+}
+
+/* Los estilos base del rediseño dan interlineado 1.1 y "balance" a los títulos; el original heredaba 1.6 */
+body > footer :is(h1, h2, h3, h4) { line-height: inherit; text-wrap: wrap; }
