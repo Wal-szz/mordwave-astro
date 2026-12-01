@@ -1,0 +1,44 @@
+/* Footer restaurado tal como está en producción (src/components/Footer.astro es idéntico al de main).
+   Ese componente usa variables y fuentes que el rediseño cambió; aquí se le devuelven sus valores
+   originales SOLO al footer y al botón flotante de WhatsApp, para que se vean igual que en mordwave.com.
+   Valores copiados de src/styles/global.css y src/layouts/Layout.astro de la rama main. */
+
+/* Mismas fuentes y pesos que producción carga desde Google Fonts (Onest 400–700, JetBrains Mono 400–500) */
+@import '@fontsource/onest/400.css';
+@import '@fontsource/onest/500.css';
+@import '@fontsource/onest/600.css';
+@import '@fontsource/onest/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+body > footer,
+body > .wa-float {
+  --bg: #0b0a16;
+  --line: rgba(196, 184, 255, 0.11);
+  --line-2: rgba(196, 184, 255, 0.2);
+  --text: #f3f0ff;
+  --muted: #a39cc8;
+  --violet: #7b5cff;
+  --violet-2: #9d86ff;
+  --lavender: #d8d0ff;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font: 'Onest', system-ui, sans-serif;
+  --display: 'Bricolage Grotesque', 'Onest', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Fondo de la página en producción */
+body > footer { background: var(--bg); }
+
+/* Contenedor de producción: 1200px de ancho, 24px de margen (16px en celular) */
+body > footer > .container { max-width: 1200px; padding: 0 24px; }
+@media (max-width: 720px) {
+  body > footer > .container { padding: 0 16px; }
+}
+
+/* Los estilos base del rediseño dan interlineado 1.1 y "balance" a los títulos; el original heredaba 1.6 */
+body > footer :is(h1, h2, h3, h4) { line-height: inherit; text-wrap: wrap; }

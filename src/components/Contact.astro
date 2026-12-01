@@ -13,15 +13,20 @@ const channels = [
 ];
 ---
 
-<section id="contacto">
+<!-- Basado en "Contact with Globe" (21st.dev/@scrollxui): encabezado centrado y, debajo, los canales con un
+     globo de líneas (centrado en Chile) a un lado y el formulario en una tarjeta al otro.
+     El formulario y su script no cambian: siguen armando el mensaje y abriendo WhatsApp. -->
+<section id="contacto" class="section">
   <div class="container">
-    <div class="wrap card reveal">
-      <div class="info">
-        <span class="eyebrow">Contacto</span>
-        <h2 class="section-title">Hablemos de <span class="grad">tu proyecto.</span></h2>
-        <p class="section-lead">Cuéntanos qué necesita tu negocio y agendamos la reunión de inicio.</p>
-        <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
+    <div class="head reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2 class="section-title">Hablemos de <span class="grad">tu proyecto.</span></h2>
+      <p class="section-lead">Cuéntanos qué necesita tu negocio y agendamos la reunión de inicio.</p>
+      <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
+    </div>
 
+    <div class="grid">
+      <div class="info reveal">
         <ul class="channels">
           {channels.map((c) => (
             <li>
@@ -40,8 +45,12 @@ const channels = [
           ))}
         </ul>
         <p class="loc">{site.location}</p>
+        <div class="globe-wrap" aria-hidden="true">
+          <canvas class="globe" id="globe"></canvas>
+        </div>
       </div>
 
+      <div class="form-card card edge reveal">
       <!-- El formulario arma un mensaje y lo abre en WhatsApp (no necesita servidor) -->
       <form class="form" id="contact-form" data-wa={site.whatsapp}>
         <div class="row">
@@ -78,76 +87,98 @@ const channels = [
         </button>
         <p class="form-note" id="form-note" role="status" aria-live="polite">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
       </form>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .wrap {
-    display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; padding: 56px; overflow: hidden;
-    background: radial-gradient(70% 60% at 0% 0%, rgba(123, 92, 255, .2), transparent 70%), var(--surface);
+  .head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 44px; }
+  .head .section-lead { margin-inline: auto; }
+  @media (min-width: 768px) { .head { margin-bottom: 56px; } }
+  .grid { display: grid; gap: 28px; align-items: start; max-width: 1040px; margin: 0 auto; }
+  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; } }
+  .form-card { padding: 24px 20px; border-radius: 24px; }
+  @media (min-width: 640px) { .form-card { padding: 32px; } }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; color: var(--color-lavender); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 rgb(62 224 143 / .6); animation: live 2s ease-out infinite; }
+  @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
+
+  /* Globo centrado en Chile, con el borde inferior desvanecido */
+  .globe-wrap {
+    position: relative; margin-top: 8px; height: 300px; overflow: hidden;
+    mask-image: linear-gradient(#000 55%, transparent); -webkit-mask-image: linear-gradient(#000 55%, transparent);
   }
-  .info .section-title { margin-top: 18px; }
-  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; color: var(--lavender); }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(62, 224, 143, .6); animation: live 2s ease-out infinite; }
-  @keyframes live { to { box-shadow: 0 0 0 8px rgba(62, 224, 143, 0); } }
+  @media (min-width: 960px) { .globe-wrap { height: 380px; } }
+  .globe { position: absolute; left: 50%; top: 0; translate: -50% 0; width: min(440px, 100%); aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
+  .globe:global(.ready) { opacity: 1; }
 
   /* Canales: lista vertical, cada fila con ícono, dato y flecha */
-  .channels { list-style: none; display: grid; gap: 8px; margin-top: 20px; }
+  .channels { list-style: none; display: grid; gap: 8px; padding: 0; }
   .channels a {
-    display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px;
-    border: 1px solid var(--line); background: rgba(255, 255, 255, .02); transition: border-color .3s;
+    display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px; border-radius: 14px;
+    border: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-tint) 2%, transparent); transition: border-color .2s, background-color .2s;
   }
-  .channels a:hover { border-color: var(--line-2); }
-  .channels .ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--lavender); background: rgba(123, 92, 255, .16); }
-  .channels li:first-child .ico { color: #25d366; background: rgba(37, 211, 102, .14); }
-  .channels .txt { flex: 1; min-width: 0; display: grid; font-size: 14.5px; overflow-wrap: anywhere; }
-  .channels small { color: var(--muted); font-size: 11px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-  .channels .go { color: var(--muted); transition: transform .35s var(--ease), color .3s; }
-  .channels a:hover .go { color: var(--lavender); transform: translate(2px, -2px); }
-  .loc { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .channels a:hover { border-color: var(--color-line-strong); background: color-mix(in srgb, var(--color-tint) 4%, transparent); }
+  .channels .ico { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--color-lavender); background: rgb(139 108 255 / .14); }
+  .channels li:first-child .ico { color: var(--color-wa); background: rgb(37 211 102 / .12); }
+  .channels .txt { flex: 1; min-width: 0; display: grid; font-size: 15px; overflow-wrap: anywhere; }
+  .channels small { color: var(--color-muted); font-size: 12px; font-weight: 500; }
+  .channels .go { color: var(--color-muted); transition: transform .25s var(--ease), color .2s; }
+  .channels a:hover .go { color: var(--color-fg); transform: translate(2px, -2px); }
+  .loc { margin-top: 14px; font-size: 14px; color: var(--color-muted); }
 
   /* Formulario */
   .form { display: grid; gap: 20px; align-content: start; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  label, fieldset { display: grid; gap: 8px; font-size: 14px; font-weight: 500; color: var(--lavender); border: 0; min-width: 0; }
-  legend { margin-bottom: 8px; }
-  .opt { color: var(--muted); font-weight: 400; }
+  .row { display: grid; gap: 14px; }
+  @media (min-width: 521px) { .row { grid-template-columns: 1fr 1fr; } }
+  label, fieldset { display: grid; gap: 8px; font-size: 14px; font-weight: 500; color: var(--color-fg); border: 0; min-width: 0; padding: 0; margin: 0; }
+  legend { margin-bottom: 8px; padding: 0; }
+  .opt { color: var(--color-muted); font-weight: 400; }
   input:not([type='radio']), textarea {
-    font: inherit; font-size: 16px; color: var(--text); width: 100%;
-    background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px; padding: 13px 14px;
+    font: inherit; font-size: 16px; color: var(--color-fg); width: 100%; min-height: 48px;
+    background: var(--color-canvas); border: 1px solid var(--color-line-strong); border-radius: 12px; padding: 12px 14px;
     transition: border-color .2s, box-shadow .2s;
   }
   textarea { resize: vertical; }
-  input:not([type='radio']):focus, textarea:focus { outline: none; border-color: var(--violet-2); box-shadow: 0 0 0 3px rgba(123, 92, 255, .25); }
-  ::placeholder { color: rgba(164, 156, 201, .55); }
+  input:not([type='radio']):focus, textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(139 108 255 / .3); }
+  /* Placeholder con contraste suficiente (4.6:1) */
+  ::placeholder { color: #7f7f95; opacity: 1; }
   input:user-invalid { border-color: #ff6b81; }
 
-  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choices { display: grid; gap: 8px; }
+  @media (min-width: 521px) { .choices { grid-template-columns: 1fr 1fr; } }
   .choice { display: block; cursor: pointer; }
   .choice input { position: absolute; opacity: 0; pointer-events: none; }
   .choice span {
-    display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; font-size: 15px; color: var(--text);
-    border: 1px solid var(--line-2); background: var(--bg); transition: border-color .2s, background .2s;
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 400; color: var(--color-fg);
+    border: 1px solid var(--color-line-strong); background: var(--color-canvas); transition: border-color .2s, background-color .2s;
   }
-  .choice span::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); transition: all .2s; }
-  .choice:hover span { border-color: var(--violet-2); }
-  .choice input:checked + span { border-color: var(--violet); background: rgba(123, 92, 255, .16); }
-  .choice input:checked + span::before { border-color: var(--violet-2); background: var(--violet-2); box-shadow: inset 0 0 0 3px var(--bg); }
-  .choice input:focus-visible + span { outline: 2px solid var(--lavender); outline-offset: 2px; }
+  .choice span::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--color-muted); transition: all .2s; }
+  .choice:hover span { border-color: color-mix(in srgb, var(--color-tint) 28%, transparent); }
+  .choice input:checked + span { border-color: var(--color-accent); background: rgb(139 108 255 / .12); }
+  .choice input:checked + span::before { border-color: var(--color-accent-soft); background: var(--color-accent-soft); box-shadow: inset 0 0 0 3px var(--color-canvas); }
+  .choice input:focus-visible + span { outline: 2px solid var(--color-lavender); outline-offset: 2px; }
 
-  .send { width: 100%; margin-top: 4px; background: #25d366; color: #06301a; font-weight: 700; }
+  .send { width: 100%; margin-top: 4px; background: var(--color-wa); color: var(--color-wa-ink); font-weight: 600; }
   .send:hover { background: #2fe072; }
-  .form-note { font-size: 13px; color: var(--muted); text-align: center; transition: color .3s; }
-  .form-note.ok { color: var(--green); }
-
-  @media (max-width: 960px) {
-    .wrap { grid-template-columns: 1fr; padding: 32px 20px; gap: 36px; }
-  }
-  @media (max-width: 520px) {
-    .row, .choices { grid-template-columns: 1fr; }
-  }
+  .form-note { font-size: 13.5px; color: var(--color-muted); text-align: center; transition: color .3s; }
+  .form-note.ok { color: var(--color-ok); }
 </style>
+
+<script>
+  // Globo: se carga (con su mapa) solo cuando Contacto se acerca a la pantalla
+  const globe = document.getElementById('globe') as HTMLCanvasElement | null;
+  if (globe) {
+    const lazy = new IntersectionObserver(async ([e]) => {
+      if (!e?.isIntersecting) return;
+      lazy.disconnect();
+      const { mountGlobe } = await import('../scripts/globe');
+      mountGlobe(globe);
+    }, { rootMargin: '300px 0px' });
+    lazy.observe(globe);
+  }
+</script>
 
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement;

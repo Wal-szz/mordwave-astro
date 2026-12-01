@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/footer-legacy.css';
 import { site } from '../data/site';
 
 interface Props {
@@ -42,8 +43,8 @@ const business = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0b0a16" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#09090f" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -67,12 +68,21 @@ const business = {
 
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Las tipografías (Geist) se sirven desde el mismo sitio: no hay que esperar a Google Fonts. -->
+    <!-- Antes de dibujar la página: marca que hay JavaScript (solo entonces las animaciones de aparición
+         ocultan contenido) y aplica el tema que el visitante eligió antes. Si no eligió, manda su sistema
+         (lo resuelve el CSS con prefers-color-scheme), así no hay destello del tema equivocado. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t = null;
+        d.classList.add('js');
+        try { t = localStorage.getItem('mw-theme'); } catch (e) {}
+        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        var light = t ? t === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', light ? '#f6f5fb' : '#09090f');
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>

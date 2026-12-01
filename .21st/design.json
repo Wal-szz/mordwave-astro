@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "project": {
+    "name": "mordwave-web",
+    "productType": "marketing-site",
+    "stack": [
+      "astro",
+      "react (islas)",
+      "tailwindcss v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/styles/global.css"
+    ],
+    "components": [
+      "src/components",
+      "src/components/islands"
+    ],
+    "assets": [
+      "src/assets"
+    ],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark (predeterminado) + light (sistema o botón)",
+    "colors": {
+      "canvas": "#09090f",
+      "surface": "#111118",
+      "surface-2": "#17171f",
+      "fg": "#ededf3",
+      "muted": "#9a9ab0",
+      "accent": "#8b6cff",
+      "accent-strong (botones)": "#7050ee",
+      "accent-soft (texto violeta)": "#a996ff",
+      "lavender": "#d4ccff",
+      "ok": "#3ee08f",
+      "wa": "#25d366",
+      "wa-ink": "#06301a"
+    },
+    "typography": {
+      "sans": "Geist Variable (self-hosted)",
+      "mono": "Geist Mono Variable (precios/etiquetas técnicas)"
+    },
+    "spacing": {},
+    "radius": {
+      "card": "16-24px",
+      "button": "12px",
+      "pill": "999px"
+    },
+    "shadows": {},
+    "motion": {
+      "reveal": "fade + blur 6px + 16px, .6s, una vez",
+      "hover": "luz radial que sigue al mouse en .card.spot",
+      "reduced-motion": "todo desactivado"
+    },
+    "density": "comfortable",
+    "colors_light": {
+      "canvas": "#f6f5fb",
+      "surface": "#ffffff",
+      "surface-2": "#efedf8",
+      "fg": "#16141f",
+      "muted": "#5a566e",
+      "accent": "#6d4ff0",
+      "accent-strong (botones)": "#6347e8",
+      "accent-soft (texto violeta)": "#5537d4",
+      "lavender": "#4a30c0",
+      "ok": "#0d7a45"
+    }
+  },
+  "components": {
+    "installed": [
+      "islands/BookingDemo.tsx (21st Booking Calendar @infiniterraetincelle, sin motion)",
+      "islands/PricingCompare.tsx (21st Dark Matrix + Feature Comparison Table)",
+      "islands/MaintenancePlans.tsx (21st Pricing Toggle + Glow Border)"
+    ],
+    "preferredPrimitives": [],
+    "patterns": [
+      "Hero: 21st Hero with Mockup (@serafimcloud) + Background Beams (@manuarora700) en Astro/SVG/CSS",
+      "Header: 21st Floating Navbar con píldora (@themeocean) en CSS + script",
+      "Recomendado: 21st Glow Border (@vamsiy78) en CSS (.glow-border)",
+      "Proyectos: 21st Portfolio Projects Showcase (@wrapcoders) en Astro",
+      "Proceso: 21st Scroll animated timeline (@ibrandify) en Astro",
+      "Equipo: 21st Team Showcase (@makviesainte) en Astro",
+      "FAQ: 21st FAQ Two Column (@mohammadshehadeh) con <details>",
+      "Contacto: 21st Contact with Globe (@scrollxui), globo en canvas con d3-geo, centrado en Chile, carga diferida",
+      "Footer: 21st Footer with Big Wordmark (@vilqor)",
+      "Spotlight card (CSS vars --mx/--my) y Reveal (CSS + IntersectionObserver)"
+    ]
+  },
+  "constraints": {
+    "must": [
+      "Mantener textos, precios y datos exactamente como en CONTENIDO.md",
+      "Tema oscuro con matiz violeta",
+      "React solo en islas interactivas (client:visible)",
+      "Contraste WCAG AA: texto blanco solo sobre #7050ee, no sobre #8b6cff",
+      "Mobile first (tráfico desde Instagram/WhatsApp)",
+      "Colores siempre por variables del tema (--color-*, --color-tint, --color-shadow); nada de blanco/negro fijo en componentes",
+      "El footer es idéntico al de producción y queda oscuro en ambos temas (footer-legacy.css)"
+    ],
+    "avoid": [
+      "Elementos que flotan o giran en bucle",
+      "Glassmorphism y degradados decorativos fuera del hero",
+      "Google Fonts bloqueantes",
+      "Texto blanco sobre verde WhatsApp"
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-12-01",
+      "decision": "Dirección visual \"A · Nocturno sobrio\" (elegida por el usuario entre 3)",
+      "scope": "todo el sitio"
+    },
+    {
+      "date": "2026-12-01",
+      "decision": "Landing Esencial se destaca como \"Recomendado\" entre los productos web; Soporte sigue recomendado entre los planes de mantención",
+      "scope": "Servicios y precios"
+    },
+    {
+      "date": "2026-12-01",
+      "decision": "Usuario eligió del catálogo 21st: H1, H4, B1, N1, P2, S1, T1, E1, F1, C1, W1",
+      "scope": "todo el sitio"
+    },
+    {
+      "date": "2026-12-01",
+      "decision": "Modo claro y oscuro: sigue al sistema; botón en la barra guarda la elección (localStorage mw-theme)",
+      "scope": "todo el sitio"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:astro",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-01T15:39:41.293Z"
+}

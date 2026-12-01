@@ -1,6 +1,8 @@
 ---
 // Proceso en 4 pasos. Aquí vive la información de pago y de correcciones
 // (no se repite en otras secciones).
+// Línea de tiempo basada en "Scroll animated timeline" (21st.dev/@ibrandify): la línea central se dibuja
+// con el scroll y los pasos alternan de lado en escritorio. En celular la línea va a la izquierda.
 const steps = [
   {
     title: 'Reunión y cotización',
@@ -19,27 +21,25 @@ const steps = [
     text: 'Al aprobar el sitio pagas el 50% restante. Conectamos tu dominio, publicamos y comienza tu mes de soporte incluido.',
   },
 ];
-
 ---
 
-<section id="proceso" class="process">
-  <div class="container layout">
-    <div class="side">
-      <div class="reveal">
-        <span class="eyebrow">Cómo trabajamos</span>
-        <h2 class="section-title">De la idea a tu <span class="grad">web publicada.</span></h2>
-        <p class="section-lead">Todo queda por escrito desde el inicio: qué se entrega, cuánto cuesta y cuándo pagas cada parte.</p>
-      </div>
+<section id="proceso" class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2 class="section-title">De la idea a tu <span class="grad">web publicada.</span></h2>
+      <p class="section-lead">Todo queda por escrito desde el inicio: qué se entrega, cuánto cuesta y cuándo pagas cada parte.</p>
     </div>
 
     <div class="timeline" id="timeline">
       <div class="track" aria-hidden="true"><div class="fill"></div></div>
       <ol class="steps">
         {steps.map((s, i) => (
-          <li class="step reveal">
-            <span class="node" aria-hidden="true">{i + 1}</span>
-            <div class="content card">
-              <h3>{s.title}</h3>
+          <li class:list={['step', { right: i % 2 === 1 }]}>
+            <span class="dot" aria-hidden="true"></span>
+            <div class="content card spot">
+              <span class="num" aria-hidden="true">Paso {i + 1}</span>
+              <h3><span class="sr-only">Paso {i + 1}: </span>{s.title}</h3>
               <p>{s.text}</p>
             </div>
           </li>
@@ -50,40 +50,52 @@ const steps = [
 </section>
 
 <style>
-  .process { background: linear-gradient(180deg, transparent, rgba(22, 19, 49, .55) 20%, rgba(22, 19, 49, .55) 80%, transparent); }
-  .layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
-  .side { position: sticky; top: 110px; }
+  .section-head.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .section-head.center .section-lead { margin-inline: auto; }
 
-  /* Línea de tiempo que se llena al hacer scroll */
-  .timeline { position: relative; padding-left: 72px; }
-  .steps { list-style: none; display: grid; gap: 18px; }
-  .track { position: absolute; left: 23px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; }
-  .fill { position: absolute; inset: 0; border-radius: inherit; transform-origin: top; transform: scaleY(var(--fill, 0)); background: var(--violet-2); }
-  .step { position: relative; }
-  .node {
-    position: absolute; left: -72px; top: 20px; width: 48px; height: 48px; border-radius: 14px;
-    display: grid; place-items: center; font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--muted);
-    background: var(--surface); border: 1px solid var(--line-2); transition: all .5s var(--ease);
-  }
-  .step.active .node { color: #fff; background: var(--violet); border-color: var(--violet); }
-  .content { padding: 24px 26px; }
-  .content h3 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .content p { color: var(--muted); font-size: 15.5px; }
+  .timeline { position: relative; max-width: 980px; margin: 0 auto; }
+  .steps { list-style: none; padding: 0; display: grid; gap: 28px; }
+  @media (min-width: 900px) { .steps { gap: 56px; } }
 
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; gap: 40px; }
-    .side { position: static; }
+  /* Línea de fondo y línea que se dibuja con el scroll */
+  .track { position: absolute; top: 6px; bottom: 6px; left: 11px; width: 2px; border-radius: 2px; background: var(--color-line-strong); }
+  .fill { position: absolute; inset: 0; border-radius: inherit; transform-origin: top; transform: scaleY(var(--fill, 0)); background: linear-gradient(var(--color-accent-soft), var(--color-accent)); box-shadow: 0 0 12px rgb(139 108 255 / .6); }
+
+  .step { position: relative; padding-left: 44px; }
+  .dot {
+    position: absolute; left: 4px; top: 22px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--color-surface-2); border: 2px solid var(--color-line-strong);
+    transition: background-color .4s, border-color .4s, transform .4s var(--ease), box-shadow .4s;
   }
-  @media (max-width: 560px) {
-    .timeline { padding-left: 54px; }
-    .track { left: 17px; }
-    .node { left: -54px; width: 36px; height: 36px; border-radius: 10px; font-size: 16px; top: 18px; }
-    .content { padding: 18px 18px; }
+  .step.active .dot { background: var(--color-canvas); border-color: var(--color-accent-soft); transform: scale(1.2); box-shadow: 0 0 0 5px rgb(139 108 255 / .18); }
+
+  .content { padding: 20px 22px; border-radius: 16px; transition: border-color .4s, transform .6s var(--ease); }
+  .js .step:not(.active) .content { transform: translateY(10px); }
+  .step.active .content { border-color: rgb(139 108 255 / .35); }
+  .num {
+    display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--color-line-strong); background: var(--color-surface-2);
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--color-muted);
   }
+  .step.active .num { color: var(--color-lavender); border-color: rgb(139 108 255 / .4); }
+  .content h3 { font-size: 21px; font-weight: 600; margin-bottom: 6px; }
+  .content p { color: var(--color-muted); font-size: 15.5px; }
+
+  /* Escritorio: línea al centro y pasos alternados */
+  @media (min-width: 900px) {
+    .track { left: 50%; translate: -50% 0; }
+    .step { padding-left: 0; width: 50%; padding-right: 48px; }
+    .step.right { margin-left: 50%; padding-right: 0; padding-left: 48px; }
+    .dot { left: auto; right: -8px; }
+    .step.right .dot { right: auto; left: -8px; }
+    .step:not(.right) .content { text-align: right; }
+    .content { padding: 24px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .step:not(.active) .content { transform: none; } }
 </style>
 
 <script>
-  // Llena la línea y activa los pasos según el scroll
+  // Dibuja la línea y activa los pasos según el scroll (punto de referencia: el medio de la pantalla)
   const tl = document.getElementById('timeline')!;
   const fill = tl.querySelector<HTMLElement>('.fill')!;
   const steps = [...tl.querySelectorAll<HTMLElement>('.step')];
@@ -91,11 +103,11 @@ const steps = [
   const update = () => {
     ticking = false;
     const r = tl.getBoundingClientRect();
-    const mid = innerHeight * 0.6;
+    const mid = innerHeight * 0.55;
     fill.style.setProperty('--fill', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
     for (const s of steps) {
-      const n = s.querySelector('.node')!.getBoundingClientRect();
-      s.classList.toggle('active', n.top + n.height / 2 < mid);
+      const d = s.querySelector('.dot')!.getBoundingClientRect();
+      s.classList.toggle('active', d.top + d.height / 2 < mid);
     }
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
