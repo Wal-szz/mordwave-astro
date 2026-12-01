@@ -1,36 +1,9 @@
 ---
-// Hero basado en tres componentes de 21st.dev:
-//  - "Hero with Mockup" (@serafimcloud): titular grande, dos botones y una ventana de producto flotando con resplandor.
-//  - "Booking Calendar" (@infiniterraetincelle): la ventana muestra una agenda en línea que se puede usar (isla de React).
-//  - "Background Beams" (@manuarora700, Aceternity): haces de luz finos detrás, en SVG + CSS (sin framer-motion).
-// Las tarjetas "Reserva confirmada" y "Google Calendar" se mantienen junto a la ventana.
-import { Image } from 'astro:assets';
-import icono from '../assets/icono.png';
+// Hero basado en "Hero with Mockup" (21st.dev/@serafimcloud): titular grande con degradado, bajada, dos botones
+// y los 3 datos clave, con resplandor arriba y "Background Beams" (@manuarora700, Aceternity) detrás, en SVG + CSS.
+// La ventana con la agenda de ejemplo y sus tarjetas flotantes se quitaron a pedido (dic. 2026).
 import { waLink } from '../data/site';
 import { minPrice, clp } from '../data/pricing';
-import BookingDemo from './islands/BookingDemo';
-
-// La demo muestra el próximo mes cuyo día 12 cae martes, para que coincida con "Mar 12 · 15:00".
-const pad = (n: number) => String(n).padStart(2, '0');
-const now = new Date();
-let y = now.getFullYear();
-let m = now.getMonth() + 1;
-for (let i = 0; i < 36; i++, m++) {
-  if (m > 11) { m = 0; y++; }
-  if (new Date(y, m, 12).getDay() === 2) break;
-}
-const ym = `${y}-${pad(m + 1)}`;
-const demo = {
-  defaultDate: `${ym}-12`,
-  defaultTime: '15:00',
-  minDate: `${ym}-01`,
-  slots: ['09:00', '10:00', '11:30', '13:00', '15:00', '17:30'],
-  booked: {
-    [`${ym}-12`]: ['10:00', '13:00'],
-    [`${ym}-13`]: ['09:00', '11:30', '17:30'],
-    [`${ym}-19`]: ['09:00', '10:00', '11:30', '13:00', '15:00', '17:30'],
-  },
-};
 
 // Haces de luz: subconjunto de las curvas originales de Background Beams
 const beams = Array.from({ length: 16 }, (_, i) => {
@@ -83,41 +56,13 @@ const beams = Array.from({ length: 16 }, (_, i) => {
         <li><strong>&lt; 24 horas</strong><span>Para responderte</span></li>
       </ul>
     </div>
-
-    <!-- Ventana de producto: la web de un cliente con su agenda en línea -->
-    <div class="stage rise" style="--i:5">
-      <div class="mockup">
-        <div class="browser" aria-hidden="true">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="url">tunegocio.cl/reservar</span>
-          <span class="who">
-            <Image src={icono} alt="" width={40} height={40} class="logo" loading="eager" />
-            <span class="tag">Desarrollo web · Digital</span>
-          </span>
-        </div>
-        <div class="screen">
-          <p class="demo-note">Demo: prueba elegir un día y una hora.</p>
-          <BookingDemo client:visible title="Reserva tu hora" service="Hora de atención" duration={60} {...demo} />
-        </div>
-      </div>
-
-      <div class="chip chip-a" aria-hidden="true">
-        <span class="ok">✓</span>
-        <div><strong>Reserva confirmada</strong><small>Mar 12 · 15:00</small></div>
-      </div>
-      <div class="chip chip-b" aria-hidden="true">
-        <span class="cal">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        </span>
-        <div><strong>Google Calendar</strong><small>Sincronizado</small></div>
-      </div>
-    </div>
   </div>
 </section>
 
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 116px 0 72px; }
-  @media (min-width: 768px) { .hero { padding: 132px 0 112px; } }
+  /* Sin la ventana, el hero termina en los datos clave: espacio arriba (bajo el menú) y abajo equilibrados */
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0 64px; }
+  @media (min-width: 768px) { .hero { padding: 168px 0 120px; } }
 
   /* ---- Fondo: haces de luz + resplandor arriba ---- */
   .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -164,7 +109,7 @@ const beams = Array.from({ length: 16 }, (_, i) => {
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; width: 100%; }
   @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
 
-  .facts { list-style: none; padding: 0; margin: 36px 0 0; display: grid; width: 100%; max-width: 720px; }
+  .facts { list-style: none; padding: 0; margin: 44px 0 0; display: grid; width: 100%; max-width: 720px; }
   .facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--color-line); }
   .facts li:last-child { border-bottom: 1px solid var(--color-line); }
   .facts strong { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -193,67 +138,6 @@ const beams = Array.from({ length: 16 }, (_, i) => {
     from { opacity: .01; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
   }
-
-  /* ---- Ventana flotante ---- */
-  .stage { position: relative; max-width: 880px; margin: 56px auto 0; }
-  @media (min-width: 768px) { .stage { margin-top: 52px; } }
-  .mockup {
-    position: relative; z-index: 1; overflow: hidden; border-radius: 18px;
-    border: 1px solid var(--color-line-strong); border-top-color: color-mix(in srgb, var(--color-tint) 22%, transparent);
-    background: var(--color-surface);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-shadow) 40%, transparent), 0 40px 120px -40px rgb(112 80 238 / .65), 0 0 60px -20px color-mix(in srgb, var(--color-tint) 8%, transparent);
-  }
-  .browser { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
-  .dots { display: flex; gap: 6px; flex: none; }
-  .dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--color-tint) 16%, transparent); }
-  .url { flex: 1; min-width: 0; max-width: 300px; margin: 0 auto; padding: 5px 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-tint) 5%, transparent); text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .who { display: none; align-items: center; gap: 8px; flex: none; }
-  @media (min-width: 720px) { .who { display: flex; } }
-  .logo { width: 22px; height: 22px; }
-  .tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); }
-  .screen { padding: 18px 16px 20px; }
-  @media (min-width: 640px) { .screen { padding: 24px 28px 26px; } }
-  .demo-note { margin-bottom: 14px; font-size: 12.5px; color: var(--color-muted); }
-
-  /* Tarjetas de ejemplo junto a la ventana */
-  .chip {
-    position: relative; z-index: 2; display: flex; align-items: center; gap: 12px;
-    padding: 11px 16px 11px 11px; border-radius: 16px;
-    background: color-mix(in srgb, var(--color-surface-2) 92%, transparent); border: 1px solid var(--color-line-strong);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--color-shadow) 80%, transparent);
-    font-size: 14px; line-height: 1.3;
-    animation: chipIn .7s var(--ease) backwards;
-  }
-  .chip-a { animation-delay: 1s; }
-  .chip-b { animation-delay: 1.2s; }
-  @keyframes chipIn { from { opacity: .01; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
-  .chip strong { display: block; font-weight: 600; }
-  .chip small { color: var(--color-muted); font-size: 13px; }
-  .ok, .cal { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; }
-  .ok { background: rgb(62 224 143 / .14); color: var(--color-ok); font-weight: 700; }
-  .cal { background: rgb(139 108 255 / .16); color: var(--color-lavender); }
-  /* Las tarjetas van bajo la ventana; desde 1240px flotan a sus costados, sin tapar el calendario */
-  @media (max-width: 1239px) {
-    .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mockup { grid-column: 1 / -1; }
-    .chip { padding: 10px 12px 10px 10px; font-size: 13px; gap: 10px; }
-    .chip small { font-size: 12px; }
-    .ok, .cal { width: 30px; height: 30px; }
-  }
-  @media (max-width: 380px) { .stage { grid-template-columns: 1fr; } }
-  @media (max-width: 1239px) and (min-width: 640px) { .stage { grid-template-columns: auto auto; justify-content: center; gap: 12px 16px; } }
-  @media (min-width: 1240px) {
-    .chip { position: absolute; }
-    .chip-a { right: -212px; top: 14%; }
-    .chip-b { left: -212px; bottom: 18%; }
-  }
-
-  /* Transiciones del calendario (reemplazan a motion/react) */
-  .stage :global(.booking-month), .stage :global(.booking-slots) { animation: fadeSlide .25s var(--ease); }
-  .stage :global(.booking-pop) { animation: pop .35s cubic-bezier(.3, 1.4, .5, 1); }
-  @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } }
-  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
 
   @media (prefers-reduced-motion: reduce) { .beam { display: none; } }
 </style>

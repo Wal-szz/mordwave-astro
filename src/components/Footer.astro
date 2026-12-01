@@ -139,4 +139,10 @@ const socials = [
     .top { grid-template-columns: 1fr; gap: 32px; }
     .bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
   }
+  /* Celular: solo el ícono (círculo de 52px) para tapar menos contenido; el nombre accesible sigue en aria-label */
+  @media (max-width: 639px) {
+    .wa-float { width: 52px; height: 52px; padding: 0; justify-content: center; }
+    .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wa-float svg { width: 26px; height: 26px; }
+  }
 </style>

@@ -20,10 +20,12 @@ const days = Array.from({ length: 14 }, (_, i) => i + 10);
       <p class="section-lead">Tres opciones según lo que necesitas. Todos los precios incluyen IVA.</p>
     </div>
 
-    <div class="products">
+    <!-- En celular: carrusel horizontal con imán y puntos; en pantallas grandes, grilla -->
+    <div class="prod-carousel" data-carousel>
+    <ul class="products snap-carousel" data-track aria-label="Opciones de web" tabindex="0">
       {products.map((p, i) => (
-        <div class:list={['prod-wrap', 'reveal', { 'glow-border': p.recommended }]} data-fx={p.recommended ? '' : undefined} style={`--d:${i * 80}ms`}>
-        <article class:list={['card', 'spot', 'edge', 'prod', { rec: p.recommended }]}>
+        <li class="prod-wrap reveal" style={`--d:${i * 80}ms`}>
+        <article class="card spot edge prod">
           <!-- Maqueta: se mueve solo al pasar el mouse por la tarjeta -->
           <div class:list={['mock', p.id]} aria-hidden="true">
             <div class="bar">
@@ -74,16 +76,17 @@ const days = Array.from({ length: 14 }, (_, i) => i + 10);
           <div class="prod-body">
             <div class="prod-top">
               <h3>{p.name}</h3>
-              {p.recommended && <span class="rec-badge">Recomendado</span>}
             </div>
             <p class="price"><span>desde</span> {clp(p.from)}</p>
             <p class="summary">{p.summary}</p>
             <ul class="checks">{p.highlights.map((h) => <li>{h}</li>)}</ul>
-            <a class:list={['btn', 'quote', p.recommended ? 'btn-primary' : 'btn-ghost']} href={waLink(p.wa)} target="_blank" rel="noopener">Cotizar <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary quote" href={waLink(p.wa)} target="_blank" rel="noopener">Cotizar <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
-        </div>
+        </li>
       ))}
+    </ul>
+    <div class="dots" data-dots></div>
     </div>
 
     <div class="compare reveal" id="comparar">
@@ -106,13 +109,15 @@ const days = Array.from({ length: 14 }, (_, i) => i + 10);
     </details>
 
     <!-- Planes mensuales -->
-    <div class="plans reveal" id="planes">
+    <!-- En celular, carrusel que parte en Soporte (data-start="1"), con Base y Plus asomándose -->
+    <div class="plans reveal" id="planes" data-carousel data-start="1">
       <MaintenancePlans
         client:visible
         plans={plans}
         title="Planes para mantener tu web"
         text="Tu primer mes de Soporte viene incluido con cualquier web. Después eliges si sigues, sin permanencia mínima."
       />
+      <div class="dots" data-dots></div>
     </div>
 
     <p class="fine">
@@ -132,17 +137,13 @@ const days = Array.from({ length: 14 }, (_, i) => i + 10);
 
 <style>
   /* ---- Productos ---- */
-  .products { display: grid; gap: 16px; }
+  /* Celular: carrusel común (.snap-carousel en global.css). Desde 768px, grilla. */
+  @media (min-width: 768px) { .products { display: grid; gap: 16px; } }
   @media (min-width: 1000px) { .products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .prod-wrap { display: flex; flex-direction: column; }
   .prod-wrap > .prod { flex: 1; }
   .prod { padding: 20px; display: flex; flex-direction: column; border-radius: 20px; }
   @media (min-width: 640px) { .prod { padding: 24px; } }
-  .prod.rec {
-    border-color: rgb(139 108 255 / .6);
-    background: linear-gradient(180deg, rgb(139 108 255 / .10), transparent 55%), var(--color-surface);
-    box-shadow: 0 30px 70px -36px rgb(112 80 238 / .75);
-  }
   .prod-body { display: flex; flex-direction: column; flex: 1; }
   .prod-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .prod h3 { font-size: 22px; font-weight: 600; }
@@ -151,7 +152,7 @@ const days = Array.from({ length: 14 }, (_, i) => i + 10);
   .summary { color: var(--color-muted); font-size: 15px; margin: 6px 0 18px; }
   .quote { margin-top: auto; }
   .prod .checks { margin-bottom: 22px; }
-  @media (min-width: 640px) and (max-width: 999px) {
+  @media (min-width: 768px) and (max-width: 999px) {
     .prod { display: grid; grid-template-columns: 220px 1fr; column-gap: 24px; }
     .prod .mock { margin: 0; height: 100%; min-height: 200px; }
   }
@@ -195,7 +196,7 @@ const days = Array.from({ length: 14 }, (_, i) => i + 10);
     height: 170px; margin-bottom: 20px; border-radius: 12px; overflow: hidden;
     background: var(--color-canvas); border: 1px solid var(--color-line); display: flex; flex-direction: column;
   }
-  @media (max-width: 639px) { .mock { display: none; } }
+  @media (max-width: 767px) { .mock { display: none; } }
   .mock * { animation-play-state: paused !important; }
   .prod:hover .mock *, .prod:focus-within .mock * { animation-play-state: running !important; }
   .bar { flex: none; display: flex; align-items: center; gap: 5px; padding: 8px 10px; }

@@ -52,8 +52,8 @@ const team: Member[] = [
       </p>
     </div>
 
-    <div class="carousel" role="region" aria-label="Integrantes del equipo" tabindex="0">
-      <ul class="people">
+    <div class="team-carousel" data-carousel>
+      <ul class="people snap-carousel" data-track aria-label="Integrantes del equipo" tabindex="0">
         {team.map((m, i) => (
           <li class="person card spot edge reveal" style={`--d:${i * 80}ms`}>
             <div class="photo">
@@ -72,30 +72,25 @@ const team: Member[] = [
           </li>
         ))}
       </ul>
+      <div class="dots" data-dots></div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Celular y tablet: carrusel horizontal con imán; escritorio: 3 columnas iguales */
-  .carousel {
-    margin-inline: -16px; padding: 4px 16px 12px; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: thin;
-    border-radius: 16px;
-  }
-  .carousel:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: -2px; }
-  .people { list-style: none; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 340px); gap: 14px; align-items: stretch; }
-  @media (min-width: 640px) { .carousel { margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; } .people { grid-auto-columns: min(46%, 360px); } }
-  @media (min-width: 900px) {
-    .carousel { margin: 0; padding: 0; overflow: visible; }
-    .people { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; gap: 16px; }
+  /* Celular: carrusel común (.snap-carousel en global.css): las 3 tarjetas con el mismo ancho y la misma
+     altura (la de la más alta). Desde 768px: 3 columnas iguales, también de la misma altura. */
+  @media (min-width: 768px) {
+    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   }
 
-  .person { scroll-snap-align: start; display: flex; flex-direction: column; padding: 12px; border-radius: 20px; height: 100%; }
+  /* La tarjeta ocupa toda la altura de su fila; la foto tiene el mismo alto en las 3 y el texto va arriba */
+  .person { display: flex; flex-direction: column; padding: 12px; border-radius: 20px; height: 100%; }
   .photo {
-    aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--color-surface-2);
+    flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; background: var(--color-surface-2);
     border: 1px solid var(--color-line);
   }
+  @media (min-width: 900px) { .photo { aspect-ratio: 4 / 3; } }
   .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; transition: filter .5s, transform .8s var(--ease); }
   .logo { display: grid; place-items: center; height: 100%; background: radial-gradient(circle at 50% 40%, rgb(139 108 255 / .3), transparent 70%); }
   .logo :global(img) { width: 40%; height: auto; }
@@ -115,5 +110,4 @@ const team: Member[] = [
   .role.soon { background: transparent; border-style: dashed; color: var(--color-muted); }
   .studies { margin-top: 10px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: var(--color-accent-soft); }
   .bio { margin-top: 10px; color: var(--color-muted); font-size: 14.5px; }
-  @media (prefers-reduced-motion: reduce) { .carousel { scroll-behavior: auto; } }
 </style>

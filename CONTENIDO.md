@@ -45,9 +45,9 @@ Enlace para saltar al contenido (accesibilidad): "Saltar al contenido".
 
 ## 1. Hero (`#inicio`)
 
-- Etiqueta del panel: **Desarrollo web · Digital**
-- Tarjeta de ejemplo 1: **Reserva confirmada** — Mar 12 · 15:00
-- Tarjeta de ejemplo 2: **Google Calendar** — Sincronizado
+- ~~Etiqueta del panel: **Desarrollo web · Digital**~~ — *quitada a pedido (1 dic 2026, ver "Cambios aprobados")*
+- ~~Tarjeta de ejemplo 1: **Reserva confirmada** — Mar 12 · 15:00~~ — *quitada a pedido*
+- ~~Tarjeta de ejemplo 2: **Google Calendar** — Sincronizado~~ — *quitada a pedido*
 - Antetítulo: **Estudio web · Chillán, Chile**
 - Titular: **Del primer boceto a tu web funcionando.** (la parte "web funcionando." va destacada)
 - Descripción: "Creamos landing pages, sitios web y reservas online conectadas a Google Calendar, para emprendimientos y pymes que quieren verse profesionales y recibir clientes desde el primer día."
@@ -295,6 +295,18 @@ Texto alternativo de las fotos: "Foto de {nombre}".
 - Botón **Volver al inicio ↗** → `/`
 
 ---
+
+## Cambios aprobados por el cliente
+
+Cambios de contenido pedidos explícitamente durante el rediseño (rama `rediseno-21st`):
+
+1. **1 dic 2026 — Hero:** se quitó la ventana de ejemplo con la agenda y sus tarjetas flotantes. Con ella salen
+   del sitio "Desarrollo web · Digital", "Reserva confirmada — Mar 12 · 15:00" y "Google Calendar — Sincronizado".
+   El resto del hero (antetítulo, titular, descripción, botones y los 3 datos clave) se mantiene igual.
+2. **1 dic 2026 — "Recomendado":** solo el plan de mantención **Soporte** lleva la etiqueta, igual que en `main`.
+   Landing Esencial no la lleva (la había agregado el rediseño y se quitó).
+3. **1 dic 2026 — Botón flotante de WhatsApp:** texto oscuro sobre verde (contraste 7,3:1) y, en celular, solo el ícono.
+   El texto "Cotizar" se mantiene como nombre accesible y el enlace no cambia.
 
 ## Sugerencias de texto (NO aplicadas)
 

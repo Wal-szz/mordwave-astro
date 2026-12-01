@@ -30,10 +30,6 @@
   --color-ok: #3ee08f;
   --color-wa: #25d366;
   --color-wa-ink: #06301a;
-  /* Tinte para rellenos y bordes sutiles (blanco en oscuro, tinta en claro), sombra y degradado del titular */
-  --color-tint: #ffffff;
-  --color-shadow: #000000;
-  --color-hl-top: var(--color-hl-top);
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
@@ -58,7 +54,14 @@
   --font: var(--font-sans);
   --ease: var(--ease-out-soft);
   --radius: 16px;
-  --header-offset: 96px;
+  /* Alto del menú fijo (10px de margen + 60px de barra + el área segura del celular) + 16px de aire */
+  --header-height: calc(70px + env(safe-area-inset-top, 0px));
+  --header-offset: calc(var(--header-height) + 16px);
+  /* Tinte para rellenos y bordes sutiles (blanco en oscuro, tinta en claro), sombra y degradado del titular.
+     Van en :root y no en @theme: Tailwind solo publica las variables de @theme que usa alguna clase. */
+  --color-tint: #ffffff;
+  --color-shadow: #000000;
+  --color-hl-top: #cdbfff;
   --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9bcff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
@@ -97,8 +100,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  /* El menú fijo mide ~70px (10px de margen + 60px de barra). Cada destino de los enlaces del menú
-     se detiene 96px más abajo, para que la barra nunca tape el inicio de la sección. */
+  /* Cada destino de los enlaces del menú se detiene bajo el menú fijo + 16px, para que nunca tape un título. */
   section[id], #planes, #comparar { scroll-margin-top: var(--header-offset); }
   body {
     background: var(--color-canvas);
@@ -211,6 +213,40 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .glow-border > * { height: 100%; border-color: transparent !important; border-radius: calc(var(--gb-r, 20px) - var(--gb-w)) !important; }
   .glow-border.is-playing { animation: glowSpin 5s linear infinite; }
   @keyframes glowSpin { to { --glow-angle: 400deg; } }
+
+  /* ---------- Carrusel de celular (el mismo para planes, mantención y equipo) ----------
+     Bajo 768px: fila horizontal con imán; cada tarjeta ocupa ~85% de la pantalla y queda centrada,
+     así se asoman la anterior y la siguiente. Todas las tarjetas tienen la misma altura (la de la más alta).
+     Desde 768px cada sección vuelve a su grilla. Los puntos (.dots) los crea fx.ts. */
+  @media (max-width: 767px) {
+    .snap-carousel {
+      --slide: min(85vw, 520px);
+      display: grid; grid-auto-flow: column; grid-auto-columns: var(--slide); grid-template-columns: none; gap: 12px;
+      align-items: stretch;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      /* sale del margen del contenedor y deja espacio para centrar la primera y la última tarjeta */
+      margin-inline: -16px; padding: 4px calc((100vw - var(--slide)) / 2) 8px;
+      list-style: none; scrollbar-width: none; border-radius: 0;
+    }
+    .snap-carousel::-webkit-scrollbar { display: none; }
+    .snap-carousel > * { scroll-snap-align: center; scroll-snap-stop: always; height: auto; min-width: 0; }
+    .snap-carousel:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: -2px; }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .snap-carousel { scroll-behavior: auto; } }
+
+  /* Puntos indicadores de los carruseles de celular (los crea fx.ts) */
+  .dots { display: flex; justify-content: center; gap: 2px; margin-top: 12px; }
+  @media (min-width: 768px) { .dots { display: none; } }
+  .dots[hidden] { display: none; }
+  .dots .dot {
+    display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; border-radius: 999px;
+  }
+  .dots .dot::before {
+    content: ''; width: 8px; height: 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--color-fg) 28%, transparent); transition: width .3s var(--ease-out-soft), background-color .3s;
+  }
+  .dots .dot[aria-current='true']::before { width: 22px; background: var(--color-accent); }
+  .dots .dot:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: 0; }
 
   /* Etiqueta "Recomendado" */
   .rec-badge {

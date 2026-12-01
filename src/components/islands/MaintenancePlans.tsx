@@ -108,7 +108,9 @@ export default function MaintenancePlans({ plans, title, text }: { plans: Plan[]
       </fieldset>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      {/* Celular: carrusel común (.snap-carousel, global.css); los puntos y el arranque en Soporte los pone
+          fx.ts desde fuera de la isla. Desde 768px, grilla de 3 columnas. */}
+      <div className="snap-carousel md:grid md:grid-cols-3 md:gap-4" data-track aria-label="Planes de mantención" tabIndex={0}>
         {plans.map((pl) => {
           const card = (
           <article

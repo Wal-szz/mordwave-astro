@@ -18,8 +18,6 @@ export type Product = {
   time: string;
   note?: string;
   wa: string;
-  /** Se destaca con la etiqueta "Recomendado" (decisión del rediseño, dic. 2026). */
-  recommended?: boolean;
 };
 
 // "highlights" son los 3 puntos que se ven en la tarjeta; "includes" es el detalle completo.
@@ -48,7 +46,6 @@ export const products: Product[] = [
     rounds: '1 ronda de correcciones',
     time: '5 a 7 días hábiles',
     wa: 'Hola MordWave, quiero cotizar una Landing Esencial.',
-    recommended: true,
   },
   {
     id: 'agenda',
