@@ -85,7 +85,7 @@ const channels = [
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" set:html={waIcon} />
           Enviar por WhatsApp
         </button>
-        <p class="form-note" id="form-note" role="status" aria-live="polite">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        <p class="form-note" id="form-note" role="status" aria-live="polite">Se abrirá WhatsApp con tu mensaje listo para enviar. Revisa nuestra <a href="/privacidad">política de privacidad</a>.</p>
       </form>
       </div>
     </div>
@@ -160,6 +160,7 @@ const channels = [
   .send { width: 100%; margin-top: 4px; background: var(--color-wa); color: var(--color-wa-ink); font-weight: 600; }
   .send:hover { background: #2fe072; }
   .form-note { font-size: 13.5px; color: var(--color-muted); text-align: center; transition: color .3s; }
+  .form-note a { color: var(--color-accent-soft); text-decoration: underline; text-underline-offset: 2px; }
   .form-note.ok { color: var(--color-ok); }
 </style>
 

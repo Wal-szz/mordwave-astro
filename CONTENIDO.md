@@ -14,7 +14,7 @@ Fuentes: `src/data/site.ts`, `src/data/pricing.ts`, `src/components/*.astro`, `s
 |---|---|
 | Nombre | MordWave |
 | URL | https://www.mordwave.com |
-| Correo | mordewave@gmail.com |
+| Correo | contacto@mordwave.com *(antes mordewave@gmail.com; ver "Cambios aprobados")* |
 | WhatsApp (número) | 56983960591 (se muestra como **+56 9 8396 0591**) |
 | Instagram | @mordwaves → https://instagram.com/mordwaves |
 | Ubicación | Chillán, Ñuble — atendemos todo Chile |
@@ -243,7 +243,7 @@ Texto alternativo de las fotos: "Foto de {nombre}".
 - Estado: "Respondemos en menos de 24 horas"
 - Canales:
   - **WhatsApp** — +56 9 8396 0591 → WhatsApp (mensaje por defecto), pestaña nueva
-  - **Email** — mordewave@gmail.com → `mailto:`
+  - **Email** — contacto@mordwave.com → `mailto:`
   - **Instagram** — @mordwaves → https://instagram.com/mordwaves, pestaña nueva
 - Ubicación: "Chillán, Ñuble — atendemos todo Chile"
 
@@ -256,7 +256,7 @@ Texto alternativo de las fotos: "Foto de {nombre}".
 | Cuéntanos brevemente (opcional) (`mensaje`) | texto largo, 4 filas | No | ¿A qué se dedica tu negocio y qué te gustaría lograr? |
 
 - Botón: **Enviar por WhatsApp** (verde WhatsApp)
-- Nota bajo el botón: "Se abrirá WhatsApp con tu mensaje listo para enviar."
+- Nota bajo el botón: "Se abrirá WhatsApp con tu mensaje listo para enviar. Revisa nuestra política de privacidad." ("política de privacidad" enlaza a `/privacidad`)
 - Después de enviar: "¡Listo! Revisa la pestaña de WhatsApp y presiona enviar. Te respondemos en menos de 24 horas."
 - Mensaje que se arma (una línea por dato, se omiten los vacíos):
   ```
@@ -276,9 +276,10 @@ Texto alternativo de las fotos: "Foto de {nombre}".
 - "Landing pages y webs con reservas para negocios que quieren crecer en digital."
 - Íconos: WhatsApp, Instagram, Email
 - **Navegación**: los 7 enlaces del menú
-- **Contacto**: +56 9 8396 0591 (WhatsApp) · mordewave@gmail.com · @mordwaves · Chillán, Ñuble — atendemos todo Chile
+- **Contacto**: +56 9 8396 0591 (WhatsApp) · contacto@mordwave.com · @mordwaves · Chillán, Ñuble — atendemos todo Chile
 - "© {año actual} MordWave. Todos los derechos reservados."
 - "Hecho en Chillán, Chile"
+- Enlaces "Política de privacidad" → `/privacidad` y "Cookies" (vuelve a mostrar el aviso de cookies)
 - "Volver arriba ↑" → `#inicio`
 
 ### Botón flotante de WhatsApp
@@ -307,6 +308,11 @@ Cambios de contenido pedidos explícitamente durante el rediseño (rama `redisen
    Landing Esencial no la lleva (la había agregado el rediseño y se quitó).
 3. **1 dic 2026 — Botón flotante de WhatsApp:** texto oscuro sobre verde (contraste 7,3:1) y, en celular, solo el ícono.
    El texto "Cotizar" se mantiene como nombre accesible y el enlace no cambia.
+4. **7 dic 2026 — Correo:** `mordewave@gmail.com` se reemplaza por `contacto@mordwave.com` en todo el sitio
+   (enlaces, textos visibles, footer y datos para Google).
+5. **7 dic 2026 — Privacidad y cookies:** nueva página `/privacidad`; aviso de cookies de Google Analytics en todas
+   las páginas; enlaces "Política de privacidad" y "Cookies" en el footer; la nota del formulario agrega
+   "Revisa nuestra política de privacidad."
 
 ## Sugerencias de texto (NO aplicadas)
 

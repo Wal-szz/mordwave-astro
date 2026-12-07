@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/footer-legacy.css';
 import { site } from '../data/site';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title?: string;
@@ -90,5 +91,6 @@ const business = {
     <script>
       import '../scripts/fx';
     </script>
+    <Analytics />
   </body>
 </html>

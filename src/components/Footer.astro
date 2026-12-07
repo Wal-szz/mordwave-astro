@@ -4,6 +4,14 @@ import icono from '../assets/icono.png';
 import { nav, site, waLink } from '../data/site';
 const year = new Date().getFullYear();
 
+interface Props {
+  /** "/" en páginas que no son la portada: los enlaces llevan a /#seccion */
+  base?: string;
+}
+const { base = '' } = Astro.props;
+// "Volver arriba": en la portada va al inicio; en otras páginas, al comienzo del contenido de esa página
+const toTop = base ? '#contenido' : '#inicio';
+
 const socials = [
   {
     label: 'WhatsApp',
@@ -28,7 +36,7 @@ const socials = [
 
     <div class="top">
       <div class="about">
-        <a href="#inicio" class="brand">
+        <a href={`${base}#inicio`} class="brand">
           <Image src={icono} alt="" width={44} height={44} />
           <span>MordWave</span>
         </a>
@@ -43,7 +51,7 @@ const socials = [
       </div>
       <div>
         <h4>Navegación</h4>
-        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <ul>{nav.map((n) => <li><a href={`${base}${n.href}`}>{n.label}</a></li>)}</ul>
       </div>
       <div>
         <h4>Contacto</h4>
@@ -60,7 +68,11 @@ const socials = [
     <div class="bottom">
       <p>© {year} MordWave. Todos los derechos reservados.</p>
       <p class="mono">Hecho en Chillán, Chile</p>
-      <a href="#inicio" class="to-top">Volver arriba <span aria-hidden="true">↑</span></a>
+      <p class="legal">
+        <a href="/privacidad">Política de privacidad</a>
+        <a href="#" data-cookies>Cookies</a>
+      </p>
+      <a href={toTop} class="to-top">Volver arriba <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>
@@ -116,6 +128,9 @@ const socials = [
     margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
   }
   .mono { font-family: var(--mono); }
+  .legal { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: color .3s; }
+  .legal a:hover { color: var(--lavender); }
   .to-top { display: inline-flex; gap: 8px; align-items: center; color: var(--lavender); transition: gap .3s var(--ease); }
   .to-top:hover { gap: 12px; }
 

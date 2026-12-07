@@ -2,11 +2,17 @@
 import { Image } from 'astro:assets';
 import icono from '../assets/icono.png';
 import { nav, waLink } from '../data/site';
+
+interface Props {
+  /** "/" en páginas que no son la portada: los enlaces del menú llevan a /#seccion */
+  base?: string;
+}
+const { base = '' } = Astro.props;
 ---
 
 <header class="header" id="header">
   <div class="bar">
-    <a href="#inicio" class="brand" aria-label="MordWave, ir al inicio">
+    <a href={`${base}#inicio`} class="brand" aria-label="MordWave, ir al inicio">
       <Image src={icono} alt="" width={40} height={40} loading="eager" />
       <span>MordWave</span>
     </a>
@@ -25,7 +31,7 @@ import { nav, waLink } from '../data/site';
     <nav class="nav" id="nav" aria-label="Principal">
       <div class="links">
         <span class="pill" aria-hidden="true"></span>
-        {nav.map((item) => <a href={item.href} data-link>{item.label}</a>)}
+        {nav.map((item) => <a href={`${base}${item.href}`} data-link>{item.label}</a>)}
       </div>
       <a class="btn btn-primary nav-cta" href={waLink()} target="_blank" rel="noopener">Cotizar <span class="arrow" aria-hidden="true">↗</span></a>
     </nav>
@@ -144,9 +150,9 @@ import { nav, waLink } from '../data/site';
     header.classList.toggle('scrolled', window.scrollY > 10);
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty('--p', String(max > 0 ? scrollY / max : 0));
-    // Al llegar al final, marca la última sección (Contacto)
-    if (max > 0 && scrollY >= max - 4) {
-      const last = links[links.length - 1];
+    // Al llegar al final, marca la última sección (Contacto), solo si está en esta página
+    const last = links[links.length - 1];
+    if (max > 0 && scrollY >= max - 4 && document.querySelector(last.hash)) {
       links.forEach((l) => l.classList.toggle('active', l === last));
       movePill(last);
     }

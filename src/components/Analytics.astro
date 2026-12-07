@@ -1,0 +1,105 @@
+---
+// Google Analytics (GA4) con aviso de cookies para mordwave.com
+// Uso: en tu layout principal, importa este archivo y ponlo justo antes de </body>:
+//   import Analytics from '../components/Analytics.astro';
+//   <Analytics />
+// La etiqueta de Google SOLO se carga si la persona presiona "Aceptar".
+const TAG_ID = 'GTM-N4CQ6FNJ';
+---
+<div id="mw-cookies" class="mw-cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio.
+    <a href="/privacidad">Más información</a>
+  </p>
+  <div class="mw-cookies__btns">
+    <button type="button" data-consent="no">Rechazar</button>
+    <button type="button" data-consent="si" class="mw-cookies__ok">Aceptar</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ TAG_ID }}>
+  (function () {
+    var KEY = 'mw-cookies';
+    var box = document.getElementById('mw-cookies');
+    var loaded = false;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + TAG_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+    }
+
+    // Eventos de conversión. Nunca se envían nombres, teléfonos ni mensajes.
+    function track(name, params) {
+      if (loaded) gtag('event', name, params || {});
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var section = (a.closest('section[id]') || {}).id || 'otro';
+      if (href.indexOf('wa.me') !== -1) track('click_whatsapp', { ubicacion: section });
+      else if (href.indexOf('mailto:') === 0) track('click_email', { ubicacion: section });
+      else if (href.indexOf('instagram.com') !== -1) track('click_instagram', { ubicacion: section });
+    });
+    var form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', function () {
+        var servicio = (new FormData(form).get('servicio') || 'sin_elegir').toString();
+        track('generate_lead', { metodo: 'formulario', servicio: servicio });
+      });
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'si') load();
+    else if (saved !== 'no') box.hidden = false;
+
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent]');
+      if (!b) return;
+      var v = b.getAttribute('data-consent');
+      try { localStorage.setItem(KEY, v); } catch (err) {}
+      box.hidden = true;
+      if (v === 'si') load();
+    });
+
+    // Para un enlace "Configurar cookies" en el footer: <a href="#" data-cookies>Cookies</a>
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-cookies]')) {
+        e.preventDefault();
+        try { localStorage.removeItem(KEY); } catch (err) {}
+        box.hidden = false;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .mw-cookies {
+    position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-width: 440px; z-index: 60;
+    background: #120E24; color: #EDE9FF;
+    border: 1px solid #2c2550; border-radius: 14px;
+    padding: 16px 18px; font-size: 14px; line-height: 1.5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  }
+  .mw-cookies[hidden] { display: none; }
+  .mw-cookies p { margin: 0 0 12px; }
+  .mw-cookies a { color: #A08BFF; }
+  .mw-cookies__btns { display: flex; gap: 8px; justify-content: flex-end; }
+  .mw-cookies button {
+    font: inherit; min-height: 40px; padding: 8px 16px; border-radius: 10px; cursor: pointer;
+    background: transparent; color: #EDE9FF; border: 1px solid #3a3264;
+  }
+  .mw-cookies .mw-cookies__ok { background: #4B32C3; border-color: #4B32C3; color: #fff; }
+  .mw-cookies button:focus-visible { outline: 2px solid #A08BFF; outline-offset: 2px; }
+</style>
