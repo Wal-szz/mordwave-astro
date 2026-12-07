@@ -212,7 +212,7 @@ Cada tarjeta trae una maqueta animada (landing que hace scroll, calendario con r
 
 | Foto | Nombre | Cargo | Estudios | Descripción |
 |---|---|---|---|---|
-| `equipo/Walter.jpeg` | **Walter Saez** | Jefe de proyecto | Ingeniero Informático · Desarrollo web | Es tu contacto principal: lidera las reuniones, ordena los plazos y se asegura de que la web cumpla lo que tu negocio necesita. |
+| `equipo/Walter.jpeg` | **Walter Sáez** | Jefe de proyecto | Ingeniero Informático · Desarrollo web | Es tu contacto principal: lidera las reuniones, ordena los plazos y se asegura de que la web cumpla lo que tu negocio necesita. |
 | `equipo/Carlos.jpeg` | **Carlos Yáñez** | Líder técnico | Ingeniero Informático · Arquitectura y Desarrollo de Software | Lidera las decisiones tecnológicas de MordWave, definiendo arquitecturas, herramientas y estándares de desarrollo para crear soluciones digitales seguras, escalables y de calidad. |
 | `equipo/Bastian.jpeg` | **Bastian Nuñez** | Analista QA · Control de calidad | Ingeniero Informático · Control de calidad | Se encarga de verificar la calidad de cada proyecto, realizando pruebas, detectando errores y asegurando que cada sitio web funcione correctamente en distintos dispositivos antes de su entrega. |
 
@@ -313,6 +313,8 @@ Cambios de contenido pedidos explícitamente durante el rediseño (rama `redisen
 5. **7 dic 2026 — Privacidad y cookies:** nueva página `/privacidad`; aviso de cookies de Google Analytics en todas
    las páginas; enlaces "Política de privacidad" y "Cookies" en el footer; la nota del formulario agrega
    "Revisa nuestra política de privacidad."
+6. **7 dic 2026 — Nombre:** "Walter Saez" pasa a escribirse **"Walter Sáez"** (con tilde) en Equipo y en la
+   política de privacidad.
 
 ## Sugerencias de texto (NO aplicadas)
 
