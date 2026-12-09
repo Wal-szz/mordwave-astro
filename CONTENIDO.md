@@ -35,10 +35,10 @@ Botón del header: **Cotizar ↗** (WhatsApp, mensaje por defecto).
 Enlace para saltar al contenido (accesibilidad): "Saltar al contenido".
 
 ### SEO y vista previa al compartir
-- Título: `MordWave | Landing pages y webs con reservas para tu negocio`
-- Descripción: `Diseñamos landing pages, sitios web y reservas online con Google Calendar para emprendedores y pymes de todo Chile. Del primer boceto a tu web funcionando.`
-- Imagen OG: `/og.png` (1080×1080), alt: "MordWave: del primer boceto a tu web funcionando"
-- Datos estructurados `ProfessionalService` (Chillán, Ñuble, CL; correo, teléfono, Instagram).
+- Título: `Diseño de páginas web y landing pages en Chile | MordWave`
+- Descripción: `Diseñamos páginas web, landing pages y reservas online para pymes y emprendedores de todo Chile, desde Chillán. Precios claros y sin permanencia.`
+- Imagen OG: `/og-1200x630.png` (1200×630), alt: "MordWave: páginas web y landing pages en Chile"
+- Datos estructurados: `ProfessionalService` (Chillán, Ñuble, CL; correo, teléfono, Instagram, rango de precios, fundadores y catálogo de servicios con precios), `WebSite` y `FAQPage` en la home.
 - `theme-color` #0b0a16, sitemap, canonical, favicon.
 
 ---
