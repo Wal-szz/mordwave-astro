@@ -2,42 +2,87 @@
 import '../styles/global.css';
 import '../styles/footer-legacy.css';
 import { site } from '../data/site';
+import { products, plans, clp } from '../data/pricing';
+import { team } from '../data/team';
 import Analytics from '../components/Analytics.astro';
+
+// Textos SEO de la home. Se usan en <title>, meta description, Open Graph, Twitter y en el JSON-LD.
+const homeTitle = 'Diseño de páginas web y landing pages en Chile | MordWave';
+const homeDescription =
+  'Diseñamos páginas web, landing pages y reservas online para pymes y emprendedores de todo Chile, desde Chillán. Precios claros y sin permanencia.';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Bloques JSON-LD extra solo para esta página (por ejemplo, FAQPage en la home). */
+  schema?: Record<string, unknown>[];
 }
 
-const {
-  title = 'MordWave | Landing pages y webs con reservas para tu negocio',
-  description = 'Diseñamos landing pages, sitios web y reservas online con Google Calendar para emprendedores y pymes de todo Chile. Del primer boceto a tu web funcionando.',
-  noindex = false,
-} = Astro.props;
+const { title = homeTitle, description = homeDescription, noindex = false, schema = [] } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/og.png', site.url).href;
+// Imagen para compartir: 1200×630, el formato que esperan twitter:card "summary_large_image" y Open Graph.
+const ogImage = new URL('/og-1200x630.png', site.url).href;
+const ogImageAlt = 'MordWave: páginas web y landing pages en Chile';
+
+// Precios "desde" y planes mensuales salen de src/data/pricing.ts (misma fuente que la sección de precios).
+const allPrices = products.flatMap((p) => p.sizes.map((s) => s.price));
+const offerNames: Record<string, string> = {
+  landing: 'Landing page Esencial',
+  agenda: 'Landing page + Agenda (reservas online)',
+  sitio: 'Sitio web',
+};
 
 // Datos del negocio para Google (aparecen en resultados de búsqueda)
 const business = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'MordWave',
-  description,
-  url: site.url,
+  description: homeDescription,
+  url: `${site.url}/`,
   logo: new URL('/favicon.png', site.url).href,
   image: ogImage,
   email: site.email,
   telephone: `+${site.whatsapp}`,
+  priceRange: `${clp(Math.min(...allPrices))} - ${clp(Math.max(...allPrices))}`,
   areaServed: 'CL',
   address: { '@type': 'PostalAddress', addressLocality: 'Chillán', addressRegion: 'Ñuble', addressCountry: 'CL' },
   sameAs: [`https://instagram.com/${site.instagram}`],
+  founder: team.map((m) => ({ '@type': 'Person', name: m.name })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de desarrollo web',
+    itemListElement: [
+      ...products.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: offerNames[p.id] ?? p.name },
+        priceCurrency: 'CLP',
+        priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'CLP', minPrice: p.from },
+      })),
+      ...plans.map((pl) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: `Plan mensual ${pl.name}` },
+        priceCurrency: 'CLP',
+        priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'CLP', price: pl.monthly, unitText: 'MES' },
+      })),
+    ],
+  },
 };
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'MordWave',
+  url: `${site.url}/`,
+  inLanguage: 'es-CL',
+};
+
+const jsonLd = [business, website, ...schema];
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,15 +104,16 @@ const business = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1080" />
-    <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content="MordWave: del primer boceto a tu web funcionando" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
     <!-- Las tipografías (Geist) se sirven desde el mismo sitio: no hay que esperar a Google Fonts. -->
     <!-- Antes de dibujar la página: marca que hay JavaScript (solo entonces las animaciones de aparición
