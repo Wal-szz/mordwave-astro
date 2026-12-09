@@ -30,7 +30,7 @@ export const team: Member[] = [
   {
     id: 'bastian',
     photo: Bastian,
-    name: 'Bastian Nuñez',
+    name: 'Bastián Núñez',
     role: 'Analista QA · Control de calidad ',
     studies: 'Ingeniero Informático · Control de calidad',
     bio: 'Se encarga de verificar la calidad de cada proyecto, realizando pruebas, detectando errores y asegurando que cada sitio web funcione correctamente en distintos dispositivos antes de su entrega.',
