@@ -9,9 +9,21 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { faqs } from '../data/faq';
+
+// Preguntas frecuentes para Google: exactamente las mismas que se ven en la sección FAQ.
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
-<Layout>
+<Layout schema={[faqPage]}>
   <Header />
   <main id="contenido">
     <Hero />

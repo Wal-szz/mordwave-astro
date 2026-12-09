@@ -39,7 +39,8 @@ const beams = Array.from({ length: 16 }, (_, i) => {
         <span class="ping" aria-hidden="true"><span></span></span>
         Estudio web · Chillán, Chile
       </span>
-      <h1 class="rise" style="--i:1">Del primer boceto a tu <span class="hl">web funcionando.</span></h1>
+      <h1 class="kicker rise" style="--i:1">Páginas web y landing pages para pymes en Chile</h1>
+      <p class="display rise" style="--i:1">Del primer boceto a tu <span class="hl">web funcionando.</span></p>
       <p class="lead rise" style="--i:2">
         Creamos landing pages, sitios web y reservas online conectadas a Google Calendar, para emprendimientos y pymes
         que quieren verse profesionales y recibir clientes desde el primer día.
@@ -98,8 +99,14 @@ const beams = Array.from({ length: 16 }, (_, i) => {
   .ping::before { content: ''; animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; opacity: .6; }
   @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
 
-  h1 {
-    margin: 20px 0 20px; font-size: clamp(40px, 7.4vw, 78px); font-weight: 600; line-height: 1.02; letter-spacing: -0.055em;
+  /* H1 con el servicio (para Google y lectores de pantalla), en tamaño de antetítulo sobre el eslogan */
+  .kicker {
+    margin: 22px 0 0; font-size: clamp(16px, 2vw, 19px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.35;
+    color: var(--color-lavender); text-wrap: balance;
+  }
+  /* Eslogan grande (antes era el H1): mismo estilo visual */
+  .display {
+    margin: 12px 0 20px; font-size: clamp(40px, 7.4vw, 78px); font-weight: 600; line-height: 1.02; letter-spacing: -0.055em;
     background: linear-gradient(180deg, var(--color-fg) 35%, color-mix(in srgb, var(--color-fg) 62%, transparent));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
@@ -129,7 +136,7 @@ const beams = Array.from({ length: 16 }, (_, i) => {
      - Con "reducir movimiento" no hay animación (regla global en global.css).
      Parte en opacidad .01 y no 0: se ve igual, pero así Chrome registra el título como contenido visible desde el inicio. */
   .rise { animation: rise .7s var(--ease) backwards; animation-delay: calc(var(--i) * 80ms + 60ms); }
-  h1.rise { animation-name: riseSharp; }
+  .display.rise { animation-name: riseSharp; }
   @keyframes rise {
     from { opacity: .01; transform: translateY(16px); filter: blur(6px); }
     to { opacity: 1; transform: none; filter: blur(0); }

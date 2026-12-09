@@ -50,11 +50,11 @@ const socials = [
         </div>
       </div>
       <div>
-        <h4>Navegación</h4>
+        <h3>Navegación</h3>
         <ul>{nav.map((n) => <li><a href={`${base}${n.href}`}>{n.label}</a></li>)}</ul>
       </div>
       <div>
-        <h4>Contacto</h4>
+        <h3>Contacto</h3>
         <ul>
           <li><a href={waLink()} target="_blank" rel="noopener">+56 9 8396 0591</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
@@ -116,7 +116,7 @@ const socials = [
     transition: transform .4s var(--ease), background .3s, border-color .3s;
   }
   .socials a:hover { transform: translateY(-3px); background: var(--footer-icon-hover-bg); border-color: var(--footer-icon-hover-border); }
-  h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--footer-heading); font-weight: 500; margin-bottom: 16px; }
+  h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--footer-heading); font-weight: 500; margin-bottom: 16px; }
   ul { list-style: none; display: grid; gap: 9px; font-size: 15px; }
   ul a { color: var(--text); opacity: .85; transition: color .3s, opacity .3s; word-break: break-word; }
   ul a:hover { color: var(--lavender); opacity: 1; }

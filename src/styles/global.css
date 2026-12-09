@@ -151,6 +151,8 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   }
   /* La segunda parte del título (antes .grad) va en gris: el violeta queda para acciones y datos */
   .grad { color: var(--color-muted); }
+  /* Frase corta bajo el título (el remate que antes era el H2); no es heading para no romper la jerarquía */
+  .section-sub { margin: -4px 0 12px; font-size: clamp(18px, 2.2vw, 22px); font-weight: 500; letter-spacing: -0.02em; color: var(--color-fg); }
   .section-lead { color: var(--color-muted); max-width: 60ch; font-size: 17px; }
   .section-head { margin-bottom: 48px; }
   @media (min-width: 768px) { .section-head { margin-bottom: 64px; } }
