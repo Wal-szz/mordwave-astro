@@ -1,0 +1,124 @@
+---
+// Productos: reemplaza a "Servicios y precios" y "Proyectos" (dic. 2026).
+// El producto en línea va destacado arriba, con su captura en una ventana de navegador (estilo heredado de
+// Proyectos, "Portfolio Projects Showcase" de 21st.dev/@wrapcoders). Los que vienen, en dos tarjetas debajo.
+// Los botones sin enlace externo llevan a la lista de espera (#contacto) y marcan la opción en el formulario.
+import { Image } from 'astro:assets';
+import { products } from '../data/products';
+
+const live = products.filter((p) => p.status === 'live');
+const upcoming = products.filter((p) => p.status !== 'live');
+---
+
+<section id="productos" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Productos</span>
+      <h2 class="section-title">Nuestros <span class="grad">productos</span></h2>
+      <p class="section-lead">
+        Cada sistema nace de una necesidad concreta. Algunos ya están en línea y otros los estamos terminando.
+      </p>
+    </div>
+
+    {live.map((p) => (
+      <article class="featured card edge reveal">
+        <div class="copy">
+          <span class="tag live"><i aria-hidden="true"></i>{p.tag}</span>
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+          <a class="btn btn-primary" href={p.url} target="_blank" rel="noopener">{p.cta} <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        {p.img && (
+          <a class="device" href={p.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="browser">
+              <span></span><span></span><span></span>
+              <p>{p.host}</p>
+            </div>
+            <div class="img">
+              <Image src={p.img} alt={p.alt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 640px" />
+            </div>
+          </a>
+        )}
+      </article>
+    ))}
+
+    <div class="upcoming">
+      {upcoming.map((p, i) => (
+        <article class="item card spot reveal" style={`--d:${i * 80}ms`}>
+          <span class:list={['tag', p.status]}>{p.tag}</span>
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+          {p.points && (
+            <ul class="points">
+              {p.points.map((pt) => <li>{pt}</li>)}
+            </ul>
+          )}
+          <span class="spacer" aria-hidden="true"></span>
+          <a class="btn btn-ghost" href="#contacto" data-interest={p.interest}>{p.cta} <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---- Producto en línea, destacado ---- */
+  .featured {
+    display: grid; gap: 32px; align-items: center; padding: 24px 20px; border-radius: 24px;
+    background:
+      radial-gradient(70% 80% at 85% 20%, rgb(139 108 255 / .18), transparent 70%),
+      linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  @media (min-width: 640px) { .featured { padding: 36px; } }
+  @media (min-width: 1000px) { .featured { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 44px; } }
+  .copy h3 { margin-top: 16px; font-size: clamp(30px, 3.6vw, 40px); font-weight: 600; letter-spacing: -0.04em; }
+  .copy p { margin-top: 12px; color: var(--color-muted); max-width: 52ch; }
+  .copy .btn { margin-top: 24px; width: 100%; }
+  @media (min-width: 640px) { .copy .btn { width: auto; } }
+
+  .device {
+    display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-line-strong);
+    box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--color-shadow) 90%, transparent), 0 0 60px -24px rgb(139 108 255 / .6);
+    transform: perspective(1400px) rotateX(4deg) rotateY(-6deg); transition: transform .6s var(--ease);
+  }
+  .device:hover { transform: none; }
+  .browser { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
+  .browser span { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-tint) 18%, transparent); }
+  .browser p { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); }
+  .img { overflow: hidden; }
+  .img :global(img) { width: 100%; height: auto; display: block; transition: transform .8s var(--ease); }
+  .device:hover .img :global(img) { transform: scale(1.03); }
+
+  /* ---- Etiquetas de estado ---- */
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid var(--color-line-strong); color: var(--color-muted);
+  }
+  .tag.live { color: var(--color-ok); border-color: rgb(62 224 143 / .35); background: rgb(62 224 143 / .08); }
+  .tag.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 rgb(62 224 143 / .7); animation: live 1.8s ease-out infinite; }
+  @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
+  .tag.soon { color: var(--color-lavender); border-color: rgb(139 108 255 / .4); background: rgb(139 108 255 / .12); }
+  .tag.dev { border-style: dashed; }
+
+  /* ---- Productos que vienen ---- */
+  .upcoming { display: grid; gap: 16px; margin-top: 16px; }
+  @media (min-width: 860px) { .upcoming { grid-template-columns: 1fr 1fr; } }
+  .item { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px; border-radius: 20px; }
+  @media (min-width: 640px) { .item { padding: 32px; } }
+  .item h3 { margin-top: 16px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .item p { margin-top: 10px; color: var(--color-muted); }
+  .points { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 10px; }
+  .points li { position: relative; padding-left: 26px; font-size: 15px; }
+  .points li::before {
+    content: ''; position: absolute; left: 0; top: .5em; width: 14px; height: 8px;
+    border-left: 2px solid var(--color-accent-soft); border-bottom: 2px solid var(--color-accent-soft);
+    transform: translateY(-50%) rotate(-45deg);
+  }
+  /* El espacio crece para que los botones de ambas tarjetas queden a la misma altura */
+  .spacer { flex: 1; min-height: 24px; }
+  .item .btn { width: 100%; }
+  @media (min-width: 640px) { .item .btn { width: auto; } }
+
+  @media (prefers-reduced-motion: reduce) { .device { transform: none; } .tag.live i { animation: none; } }
+</style>

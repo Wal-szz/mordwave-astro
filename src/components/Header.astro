@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import icono from '../assets/icono.png';
-import { nav, waLink } from '../data/site';
+import { nav } from '../data/site';
 
 interface Props {
   /** "/" en páginas que no son la portada: los enlaces del menú llevan a /#seccion */
@@ -33,7 +33,7 @@ const { base = '' } = Astro.props;
         <span class="pill" aria-hidden="true"></span>
         {nav.map((item) => <a href={`${base}${item.href}`} data-link>{item.label}</a>)}
       </div>
-      <a class="btn btn-primary nav-cta" href={waLink()} target="_blank" rel="noopener">Cotizar <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary nav-cta" href={`${base}#contacto`}>Lista de espera</a>
     </nav>
     <div class="progress" id="progress" aria-hidden="true"></div>
   </div>

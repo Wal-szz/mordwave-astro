@@ -2,8 +2,6 @@
 // Hero basado en "Hero with Mockup" (21st.dev/@serafimcloud): titular grande con degradado, bajada, dos botones
 // y los 3 datos clave, con resplandor arriba y "Background Beams" (@manuarora700, Aceternity) detrás, en SVG + CSS.
 // La ventana con la agenda de ejemplo y sus tarjetas flotantes se quitaron a pedido (dic. 2026).
-import { waLink } from '../data/site';
-import { minPrice, clp } from '../data/pricing';
 
 // Haces de luz: subconjunto de las curvas originales de Background Beams
 const beams = Array.from({ length: 16 }, (_, i) => {
@@ -37,24 +35,23 @@ const beams = Array.from({ length: 16 }, (_, i) => {
     <div class="copy">
       <span class="badge rise" style="--i:0">
         <span class="ping" aria-hidden="true"><span></span></span>
-        Estudio web · Chillán, Chile
+        Estudio de software · Chillán, Ñuble
       </span>
-      <h1 class="kicker rise" style="--i:1">Páginas web y landing pages para pymes en Chile</h1>
-      <p class="display rise" style="--i:1">Del primer boceto a tu <span class="hl">web funcionando.</span></p>
+      <h1 class="display rise" style="--i:1">Creamos sistemas propios para <span class="hl">resolver necesidades reales.</span></h1>
       <p class="lead rise" style="--i:2">
-        Creamos landing pages, sitios web y reservas online conectadas a Google Calendar, para emprendimientos y pymes
-        que quieren verse profesionales y recibir clientes desde el primer día.
+        Somos un equipo de ingenieros de Ñuble que diseña y programa sus propios productos digitales: desde
+        herramientas gratuitas para la región hasta sistemas de gestión para negocios.
       </p>
       <div class="actions rise" style="--i:3">
-        <a class="btn btn-primary" href={waLink()} target="_blank" rel="noopener">Cotizar mi proyecto <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="#proyectos">Ver proyecto demo</a>
+        <a class="btn btn-primary" href="#productos">Ver productos <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#contacto">Unirme a la lista de espera</a>
       </div>
 
       <!-- 3 datos clave, como franja -->
       <ul class="facts rise" style="--i:4" aria-label="Datos clave">
-        <li><strong>Desde <span data-count={minPrice}>{clp(minPrice)}</span></strong><span>IVA incluido</span></li>
-        <li><strong>3 ingenieros</strong><span>Informáticos, trato directo</span></li>
-        <li><strong>&lt; 24 horas</strong><span>Para responderte</span></li>
+        <li><strong>1</strong><span>producto en línea</span></li>
+        <li><strong>2</strong><span>sistemas en desarrollo</span></li>
+        <li><strong>4</strong><span>integrantes en el equipo</span></li>
       </ul>
     </div>
   </div>
@@ -99,14 +96,9 @@ const beams = Array.from({ length: 16 }, (_, i) => {
   .ping::before { content: ''; animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; opacity: .6; }
   @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
 
-  /* H1 con el servicio (para Google y lectores de pantalla), en tamaño de antetítulo sobre el eslogan */
-  .kicker {
-    margin: 22px 0 0; font-size: clamp(16px, 2vw, 19px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.35;
-    color: var(--color-lavender); text-wrap: balance;
-  }
-  /* Eslogan grande (antes era el H1): mismo estilo visual */
+  /* Titular (H1) grande con degradado */
   .display {
-    margin: 12px 0 20px; font-size: clamp(40px, 7.4vw, 78px); font-weight: 600; line-height: 1.02; letter-spacing: -0.055em;
+    margin: 22px 0 20px; font-size: clamp(38px, 6.6vw, 72px); text-wrap: balance; font-weight: 600; line-height: 1.02; letter-spacing: -0.055em;
     background: linear-gradient(180deg, var(--color-fg) 35%, color-mix(in srgb, var(--color-fg) 62%, transparent));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
@@ -119,7 +111,7 @@ const beams = Array.from({ length: 16 }, (_, i) => {
   .facts { list-style: none; padding: 0; margin: 44px 0 0; display: grid; width: 100%; max-width: 720px; }
   .facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--color-line); }
   .facts li:last-child { border-bottom: 1px solid var(--color-line); }
-  .facts strong { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .facts strong { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .facts li:first-child strong { color: var(--color-lavender); }
   .facts li > span { font-size: 14px; color: var(--color-muted); text-align: right; }
   @media (min-width: 640px) {

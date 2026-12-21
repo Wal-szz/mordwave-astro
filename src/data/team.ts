@@ -5,19 +5,20 @@ import Walter from '../assets/equipo/Walter.jpeg';
 import Carlos from '../assets/equipo/Carlos.jpeg';
 import Bastian from '../assets/equipo/Bastian.jpeg';
 
-// Fotos: guárdalas en src/assets/equipo/ (ej: walter.jpg) e impórtalas aquí, por ejemplo:
-//   import walterFoto from '../assets/equipo/walter.jpg';
-// y luego pon `photo: walterFoto` en la persona. Sin foto se muestra el ícono de MordWave.
-export type Member = { id: string; name: string; role?: string; studies: string; bio: string; photo?: ImageMetadata };
+// Fotos: guárdalas en src/assets/equipo/ (ej: Luis.jpeg) e impórtalas aquí, por ejemplo:
+//   import Luis from '../assets/equipo/Luis.jpeg';
+// y luego pon `photo: Luis` en la persona. Sin foto se muestra un círculo con su inicial.
+// Sin `role` se muestra "Rol por definir"; `studies` y `bio` son opcionales.
+export type Member = { id: string; name: string; role?: string; studies?: string; bio?: string; photo?: ImageMetadata };
 
 export const team: Member[] = [
   {
     id: 'walter',
     photo: Walter,
     name: 'Walter Sáez',
-    role: 'Jefe de proyecto',
+    role: 'Jefe de proyectos',
     studies: 'Ingeniero Informático · Desarrollo web',
-    bio: 'Es tu contacto principal: lidera las reuniones, ordena los plazos y se asegura de que la web cumpla lo que tu negocio necesita.',
+    bio: 'Coordina cada producto: ordena prioridades y plazos, y se asegura de que cada sistema responda a una necesidad real.',
   },
   {
     id: 'carlos',
@@ -31,8 +32,13 @@ export const team: Member[] = [
     id: 'bastian',
     photo: Bastian,
     name: 'Bastián Núñez',
-    role: 'Analista QA · Control de calidad ',
+    role: 'Analista QA',
     studies: 'Ingeniero Informático · Control de calidad',
-    bio: 'Se encarga de verificar la calidad de cada proyecto, realizando pruebas, detectando errores y asegurando que cada sitio web funcione correctamente en distintos dispositivos antes de su entrega.',
+    bio: 'Verifica la calidad de cada producto: hace pruebas, detecta errores y se asegura de que cada sistema funcione bien en distintos dispositivos antes de publicarlo.',
+  },
+  {
+    // Pendiente: apellido, rol y foto de Luis
+    id: 'luis',
+    name: 'Luis',
   },
 ];

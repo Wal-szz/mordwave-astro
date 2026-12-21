@@ -1,7 +1,5 @@
 ---
-import { site, waLink } from '../data/site';
-
-const options = ['Landing page', 'Sitio web', 'Reservas online', 'No estoy seguro'];
+import { site, waLink, interests } from '../data/site';
 
 const waIcon =
   '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.6Z"/>';
@@ -15,13 +13,17 @@ const channels = [
 
 <!-- Basado en "Contact with Globe" (21st.dev/@scrollxui): encabezado centrado y, debajo, los canales con un
      globo de líneas (centrado en Chile) a un lado y el formulario en una tarjeta al otro.
-     El formulario y su script no cambian: siguen armando el mensaje y abriendo WhatsApp. -->
+     El formulario arma el mensaje y abre WhatsApp. Sirve de lista de espera: los botones de Productos
+     llegan aquí con data-interest y dejan marcada la opción. -->
 <section id="contacto" class="section">
   <div class="container">
     <div class="head reveal">
-      <span class="eyebrow">Contacto</span>
-      <h2 class="section-title">Hablemos de <span class="grad">tu proyecto.</span></h2>
-      <p class="section-lead">Cuéntanos qué necesita tu negocio y agendamos la reunión de inicio.</p>
+      <span class="eyebrow">Contacto y lista de espera</span>
+      <h2 class="section-title">Sé de los primeros <span class="grad">en probarlo.</span></h2>
+      <p class="section-lead">
+        Déjanos tus datos y te avisamos cuando lancemos Resward y el sistema de agenda y tienda en línea. ¿Tienes una
+        idea o una necesidad? También queremos escucharla.
+      </p>
       <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
     </div>
 
@@ -53,33 +55,22 @@ const channels = [
       <div class="form-card card edge reveal">
       <!-- El formulario arma un mensaje y lo abre en WhatsApp (no necesita servidor) -->
       <form class="form" id="contact-form" data-wa={site.whatsapp}>
-        <div class="row">
-          <label>
-            <span class="lbl">Nombre</span>
-            <input name="nombre" required autocomplete="name" placeholder="Tu nombre" />
-          </label>
-          <label>
-            <span class="lbl">Negocio <span class="opt">(opcional)</span></span>
-            <input name="negocio" placeholder="Ej: Estudio Luna" />
-          </label>
-        </div>
+        <label>
+          <span class="lbl">Nombre</span>
+          <input name="nombre" required autocomplete="name" placeholder="Tu nombre" />
+        </label>
 
         <fieldset>
-          <legend>¿Qué necesitas?</legend>
+          <legend>¿Qué te interesa?</legend>
           <div class="choices">
-            {options.map((o, i) => (
+            {interests.map((o, i) => (
               <label class="choice">
-                <input type="radio" name="servicio" value={o} required={i === 0} />
+                <input type="radio" name="interes" value={o} required={i === 0} />
                 <span>{o}</span>
               </label>
             ))}
           </div>
         </fieldset>
-
-        <label>
-          <span class="lbl">Cuéntanos brevemente <span class="opt">(opcional)</span></span>
-          <textarea name="mensaje" rows="4" placeholder="¿A qué se dedica tu negocio y qué te gustaría lograr?"></textarea>
-        </label>
 
         <button class="btn send" type="submit">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" set:html={waIcon} />
@@ -127,18 +118,15 @@ const channels = [
 
   /* Formulario */
   .form { display: grid; gap: 20px; align-content: start; }
-  .row { display: grid; gap: 14px; }
-  @media (min-width: 521px) { .row { grid-template-columns: 1fr 1fr; } }
   label, fieldset { display: grid; gap: 8px; font-size: 14px; font-weight: 500; color: var(--color-fg); border: 0; min-width: 0; padding: 0; margin: 0; }
   legend { margin-bottom: 8px; padding: 0; }
   .opt { color: var(--color-muted); font-weight: 400; }
-  input:not([type='radio']), textarea {
+  input:not([type='radio']) {
     font: inherit; font-size: 16px; color: var(--color-fg); width: 100%; min-height: 48px;
     background: var(--color-canvas); border: 1px solid var(--color-line-strong); border-radius: 12px; padding: 12px 14px;
     transition: border-color .2s, box-shadow .2s;
   }
-  textarea { resize: vertical; }
-  input:not([type='radio']):focus, textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(139 108 255 / .3); }
+  input:not([type='radio']):focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(139 108 255 / .3); }
   /* Placeholder con contraste suficiente (4.6:1) */
   ::placeholder { color: #7f7f95; opacity: 1; }
   input:user-invalid { border-color: #ff6b81; }
@@ -184,17 +172,18 @@ const channels = [
   // Arma el mensaje con los datos del formulario
   const buildMessage = () => {
     const d = new FormData(form);
-    const nombre = String(d.get('nombre') || '').trim();
-    const negocio = String(d.get('negocio') || '').trim();
-    const servicio = String(d.get('servicio') || '').trim();
-    const mensaje = String(d.get('mensaje') || '').trim();
-    return [
-      `Hola MordWave, soy ${nombre || '…'}.`,
-      negocio ? `Negocio: ${negocio}` : '',
-      servicio ? `Me interesa: ${servicio}` : '',
-      mensaje ? `\n${mensaje}` : '',
-    ].filter(Boolean).join('\n');
+    const nombre = String(d.get('nombre') || '').trim() || '…';
+    const interes = String(d.get('interes') || '').trim();
+    return `Hola MordWave, soy ${nombre} y me interesa ${interes}. ¡Avísenme!`;
   };
+
+  // Botones de Productos ("Avísame…", "Quiero probarlo…"): dejan marcada su opción al llegar aquí
+  document.querySelectorAll<HTMLAnchorElement>('a[data-interest]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="interes"][value="${a.dataset.interest}"]`);
+      if (radio) radio.checked = true;
+    });
+  });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
