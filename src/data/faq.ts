@@ -2,7 +2,7 @@
 export const faqs = [
   {
     q: '¿Siguen haciendo páginas web por encargo?',
-    a: 'Ya no. Hoy nos dedicamos a crear y mantener nuestros propios sistemas. Si ya tienes una página con nosotros, escríbenos y te seguimos apoyando.',
+    a: 'Ya no tomamos proyectos nuevos de este tipo. Hicimos sitios para empresas como Resguard y GEMA Projects (puedes verlos en la sección Clientes), y hoy nos dedicamos a crear y mantener nuestros propios sistemas. Si ya tienes una página con nosotros, escríbenos y te seguimos apoyando.',
   },
   {
     q: '¿Cuándo estará disponible el sistema de agenda y tienda en línea?',
