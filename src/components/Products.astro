@@ -42,6 +42,7 @@ const upcoming = products.filter((p) => p.status !== 'live');
       </article>
     ))}
 
+    {upcoming.length > 0 && (
     <div class="upcoming">
       {upcoming.map((p, i) => (
         <article class="item card spot reveal" style={`--d:${i * 80}ms`}>
@@ -58,6 +59,7 @@ const upcoming = products.filter((p) => p.status !== 'live');
         </article>
       ))}
     </div>
+    )}
   </div>
 </section>
 

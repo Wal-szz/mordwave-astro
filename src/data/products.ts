@@ -34,27 +34,4 @@ export const products: Product[] = [
     img: nubleVital,
     alt: 'Portada de Ñuble Vital con el clima de Chillán, radiación UV, humedad, viento y lluvia',
   },
-  {
-    id: 'resward',
-    name: 'Resward',
-    status: 'soon',
-    tag: 'Próximamente',
-    text: 'Estamos dando los últimos toques a Resward. Muy pronto podrás conocerlo aquí.',
-    cta: 'Avísame cuando esté listo',
-    interest: 'Resward',
-  },
-  {
-    id: 'agenda-tienda',
-    name: 'Sistema de gestión: agenda + tienda en línea',
-    status: 'dev',
-    tag: 'En desarrollo',
-    text: 'Un sistema para que negocios y profesionales gestionen sus reservas y vendan en línea desde un solo lugar.',
-    points: [
-      'Agenda en línea para que tus clientes reserven solos',
-      'Tienda en línea con catálogo y pedidos',
-      'Todo en un mismo panel',
-    ],
-    cta: 'Quiero probarlo primero',
-    interest: 'Sistema de agenda y tienda en línea',
-  },
 ];
