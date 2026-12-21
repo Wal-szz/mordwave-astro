@@ -14,6 +14,7 @@ export const waLink = (text = 'Hola MordWave, vi su página y quería escribirle
 export const nav = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#productos', label: 'Productos' },
+  { href: '#clientes', label: 'Clientes' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#equipo', label: 'Equipo' },
   { href: '#faq', label: 'Preguntas' },
