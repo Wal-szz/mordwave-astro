@@ -20,12 +20,3 @@ export const nav = [
   { href: '#faq', label: 'Preguntas' },
   { href: '#contacto', label: 'Contacto' },
 ];
-
-// Opciones de "¿Qué te interesa?" en el formulario de Contacto. Botones con data-interest
-// marcan una de ellas al llevar a la lista de espera (data-interest con el mismo texto).
-export const interests = [
-  'Resward',
-  'Sistema de agenda y tienda en línea',
-  'Tengo una idea o necesidad',
-  'Solo quiero saludar',
-] as const;

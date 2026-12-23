@@ -1,155 +1,122 @@
 ---
-import { site, waLink, interests } from '../data/site';
+// Contacto sin formulario (dic. 2026): panel de cierre con título grande centrado y un botón principal
+// (estructura del cierre de Gather, 21st.dev/community/sites?site=www.gather.town&section=10-section),
+// canales en mosaico debajo y el globo de líneas (centrado en Chile) asomando desde el fondo del panel.
+import { site, waLink } from '../data/site';
 
 const waIcon =
   '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.6Z"/>';
 
 const channels = [
-  { label: 'WhatsApp', value: '+56 9 8396 0591', href: waLink(), fill: true, icon: waIcon },
-  { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>' },
+  { label: 'WhatsApp', value: '+56 9 8396 0591', href: waLink(), fill: true, icon: waIcon, wa: true },
+  { label: 'Correo', value: site.email, href: `mailto:${site.email}`, icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>' },
   { label: 'Instagram', value: `@${site.instagram}`, href: `https://instagram.com/${site.instagram}`, icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>' },
+  { label: 'Dónde estamos', value: site.location, icon: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>' },
 ];
 ---
 
-<!-- Basado en "Contact with Globe" (21st.dev/@scrollxui): encabezado centrado y, debajo, los canales con un
-     globo de líneas (centrado en Chile) a un lado y el formulario en una tarjeta al otro.
-     El formulario arma el mensaje y abre WhatsApp. Sirve de lista de espera: un enlace con data-interest
-     que lleve aquí deja marcada la opción. -->
 <section id="contacto" class="section">
   <div class="container">
-    <div class="head reveal">
-      <span class="eyebrow">Contacto y lista de espera</span>
-      <h2 class="section-title">Sé de los primeros <span class="grad">en probarlo.</span></h2>
-      <p class="section-lead">
-        Déjanos tus datos y te avisamos cuando lancemos Resward y el sistema de agenda y tienda en línea. ¿Tienes una
-        idea o una necesidad? También queremos escucharla.
-      </p>
-      <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
-    </div>
+    <div class="panel reveal">
+      <div class="globe-wrap" aria-hidden="true"><canvas class="globe" id="globe"></canvas></div>
 
-    <div class="grid">
-      <div class="info reveal">
-        <ul class="channels">
-          {channels.map((c) => (
-            <li>
-              <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                <span class="ico" aria-hidden="true">
-                  {c.fill ? (
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" set:html={c.icon} />
-                  ) : (
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
-                  )}
-                </span>
-                <span class="txt"><small>{c.label}</small>{c.value}</span>
-                <span class="go" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="loc">{site.location}</p>
-        <div class="globe-wrap" aria-hidden="true">
-          <canvas class="globe" id="globe"></canvas>
-        </div>
-      </div>
-
-      <div class="form-card card edge reveal">
-      <!-- El formulario arma un mensaje y lo abre en WhatsApp (no necesita servidor) -->
-      <form class="form" id="contact-form" data-wa={site.whatsapp}>
-        <label>
-          <span class="lbl">Nombre</span>
-          <input name="nombre" required autocomplete="name" placeholder="Tu nombre" />
-        </label>
-
-        <fieldset>
-          <legend>¿Qué te interesa?</legend>
-          <div class="choices">
-            {interests.map((o, i) => (
-              <label class="choice">
-                <input type="radio" name="interes" value={o} required={i === 0} />
-                <span>{o}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <button class="btn send" type="submit">
+      <div class="head">
+        <span class="eyebrow">Contacto</span>
+        <h2 class="section-title">¿Tienes una idea? <span class="grad">Conversemos.</span></h2>
+        <p class="section-lead">
+          Cuéntanos qué necesitas, qué te complica el día a día o qué te gustaría ver en Ñuble. Muchas de nuestras
+          ideas nacen de conversaciones así.
+        </p>
+        <a class="btn send" href={waLink()} target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" set:html={waIcon} />
-          Enviar por WhatsApp
-        </button>
-        <p class="form-note" id="form-note" role="status" aria-live="polite">Se abrirá WhatsApp con tu mensaje listo para enviar. Revisa nuestra <a href="/privacidad">política de privacidad</a>.</p>
-      </form>
+          Escribir por WhatsApp
+        </a>
+        <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
       </div>
+
+      <ul class="channels">
+        {channels.map((c) => {
+          const inner = (
+            <>
+              <span class:list={['ico', { wa: c.wa }]} aria-hidden="true">
+                {c.fill ? (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" set:html={c.icon} />
+                ) : (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+                )}
+              </span>
+              <span class="txt"><small>{c.label}</small><span>{c.value}</span></span>
+            </>
+          );
+          return (
+            <li>
+              {c.href ? (
+                <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                  {inner}<span class="go" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <div class="static">{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 44px; }
+  /* Panel de cierre: fondo con resplandor violeta y el globo asomando abajo */
+  .panel {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: 28px;
+    border: 1px solid var(--color-line-strong); padding: 56px 20px 20px;
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgb(139 108 255 / .22), transparent 70%),
+      linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  @media (min-width: 768px) { .panel { padding: 88px 40px 40px; } }
+
+  .head { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 720px; margin: 0 auto; }
+  .head .section-title { font-size: clamp(34px, 5.6vw, 60px); text-wrap: balance; }
   .head .section-lead { margin-inline: auto; }
-  @media (min-width: 768px) { .head { margin-bottom: 56px; } }
-  .grid { display: grid; gap: 28px; align-items: start; max-width: 1040px; margin: 0 auto; }
-  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; } }
-  .form-card { padding: 24px 20px; border-radius: 24px; }
-  @media (min-width: 640px) { .form-card { padding: 32px; } }
-  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; color: var(--color-lavender); }
+  .send {
+    margin-top: 28px; min-height: 54px; padding: 0 28px; font-size: 16px; font-weight: 600; border-radius: 14px;
+    background: var(--color-wa); color: var(--color-wa-ink); box-shadow: 0 14px 40px -14px rgb(37 211 102 / .6);
+  }
+  .send:hover { background: #2fe072; }
+  @media (max-width: 520px) { .send { width: 100%; } }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; color: var(--color-muted); }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 rgb(62 224 143 / .6); animation: live 2s ease-out infinite; }
   @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
 
-  /* Globo centrado en Chile, completo (sin cortes ni desvanecido que dejen un hueco antes del footer) */
-  .globe-wrap { margin-top: 20px; display: flex; justify-content: center; }
-  .globe { display: block; width: min(300px, 100%); aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
-  @media (min-width: 960px) { .globe { width: min(380px, 100%); } }
-  .globe:global(.ready) { opacity: 1; }
-
-  /* Canales: lista vertical, cada fila con ícono, dato y flecha */
-  .channels { list-style: none; display: grid; gap: 8px; padding: 0; }
-  .channels a {
-    display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px; border-radius: 14px;
-    border: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-tint) 2%, transparent); transition: border-color .2s, background-color .2s;
+  /* Globo: detrás, centrado y cortado por el borde inferior del panel */
+  .globe-wrap {
+    position: absolute; z-index: -1; left: 50%; bottom: -46%; translate: -50% 0; width: min(760px, 140%); pointer-events: none;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
   }
-  .channels a:hover { border-color: var(--color-line-strong); background: color-mix(in srgb, var(--color-tint) 4%, transparent); }
-  .channels .ico { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--color-lavender); background: rgb(139 108 255 / .14); }
-  .channels li:first-child .ico { color: var(--color-wa); background: rgb(37 211 102 / .12); }
-  .channels .txt { flex: 1; min-width: 0; display: grid; font-size: 15px; overflow-wrap: anywhere; }
-  .channels small { color: var(--color-muted); font-size: 12px; font-weight: 500; }
-  .channels .go { color: var(--color-muted); transition: transform .25s var(--ease), color .2s; }
+  .globe { display: block; width: 100%; aspect-ratio: 1; opacity: 0; transition: opacity 1s; }
+  .globe:global(.ready) { opacity: .55; }
+
+  /* Canales en mosaico: 1 columna en celular, 2 en tablet, 4 en escritorio */
+  .channels { position: relative; list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 10px; }
+  @media (min-width: 600px) { .channels { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .channels { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 72px; } }
+  .channels a, .channels .static {
+    display: flex; align-items: center; gap: 12px; min-height: 68px; height: 100%; padding: 12px 14px; border-radius: 16px;
+    border: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+    backdrop-filter: blur(8px); transition: border-color .2s, background-color .2s, transform .25s var(--ease);
+  }
+  .channels a:hover { border-color: var(--color-line-strong); background: color-mix(in srgb, var(--color-canvas) 85%, transparent); transform: translateY(-2px); }
+  .ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--color-lavender); background: rgb(139 108 255 / .14); }
+  .ico.wa { color: var(--color-wa); background: rgb(37 211 102 / .12); }
+  .txt { flex: 1; min-width: 0; display: grid; font-size: 14.5px; white-space: nowrap; }
+  .txt > :last-child { overflow: hidden; text-overflow: ellipsis; }
+  .txt small { color: var(--color-muted); font-size: 12px; font-weight: 500; }
+  .go { color: var(--color-muted); transition: transform .25s var(--ease), color .2s; }
   .channels a:hover .go { color: var(--color-fg); transform: translate(2px, -2px); }
-  .loc { margin-top: 14px; font-size: 14px; color: var(--color-muted); }
 
-  /* Formulario */
-  .form { display: grid; gap: 20px; align-content: start; }
-  label, fieldset { display: grid; gap: 8px; font-size: 14px; font-weight: 500; color: var(--color-fg); border: 0; min-width: 0; padding: 0; margin: 0; }
-  legend { margin-bottom: 8px; padding: 0; }
-  .opt { color: var(--color-muted); font-weight: 400; }
-  input:not([type='radio']) {
-    font: inherit; font-size: 16px; color: var(--color-fg); width: 100%; min-height: 48px;
-    background: var(--color-canvas); border: 1px solid var(--color-line-strong); border-radius: 12px; padding: 12px 14px;
-    transition: border-color .2s, box-shadow .2s;
-  }
-  input:not([type='radio']):focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(139 108 255 / .3); }
-  /* Placeholder con contraste suficiente (4.6:1) */
-  ::placeholder { color: #7f7f95; opacity: 1; }
-  input:user-invalid { border-color: #ff6b81; }
-
-  .choices { display: grid; gap: 8px; }
-  @media (min-width: 521px) { .choices { grid-template-columns: 1fr 1fr; } }
-  .choice { display: block; cursor: pointer; }
-  .choice input { position: absolute; opacity: 0; pointer-events: none; }
-  .choice span {
-    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 400; color: var(--color-fg);
-    border: 1px solid var(--color-line-strong); background: var(--color-canvas); transition: border-color .2s, background-color .2s;
-  }
-  .choice span::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--color-muted); transition: all .2s; }
-  .choice:hover span { border-color: color-mix(in srgb, var(--color-tint) 28%, transparent); }
-  .choice input:checked + span { border-color: var(--color-accent); background: rgb(139 108 255 / .12); }
-  .choice input:checked + span::before { border-color: var(--color-accent-soft); background: var(--color-accent-soft); box-shadow: inset 0 0 0 3px var(--color-canvas); }
-  .choice input:focus-visible + span { outline: 2px solid var(--color-lavender); outline-offset: 2px; }
-
-  .send { width: 100%; margin-top: 4px; background: var(--color-wa); color: var(--color-wa-ink); font-weight: 600; }
-  .send:hover { background: #2fe072; }
-  .form-note { font-size: 13.5px; color: var(--color-muted); text-align: center; transition: color .3s; }
-  .form-note a { color: var(--color-accent-soft); text-decoration: underline; text-underline-offset: 2px; }
-  .form-note.ok { color: var(--color-ok); }
+  @media (prefers-reduced-motion: reduce) { .status i { animation: none; } .channels a:hover { transform: none; } }
 </style>
 
 <script>
@@ -164,32 +131,4 @@ const channels = [
     }, { rootMargin: '300px 0px' });
     lazy.observe(globe);
   }
-</script>
-
-<script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-
-  // Arma el mensaje con los datos del formulario
-  const buildMessage = () => {
-    const d = new FormData(form);
-    const nombre = String(d.get('nombre') || '').trim() || '…';
-    const interes = String(d.get('interes') || '').trim();
-    return `Hola MordWave, soy ${nombre} y me interesa ${interes}. ¡Avísenme!`;
-  };
-
-  // Enlaces con data-interest: dejan marcada su opción al llegar aquí
-  document.querySelectorAll<HTMLAnchorElement>('a[data-interest]').forEach((a) => {
-    a.addEventListener('click', () => {
-      const radio = form.querySelector<HTMLInputElement>(`input[name="interes"][value="${a.dataset.interest}"]`);
-      if (radio) radio.checked = true;
-    });
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener');
-    const note = document.getElementById('form-note')!;
-    note.textContent = '¡Listo! Revisa la pestaña de WhatsApp y presiona enviar. Te respondemos en menos de 24 horas.';
-    note.classList.add('ok');
-  });
 </script>
