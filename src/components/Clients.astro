@@ -1,7 +1,8 @@
 ---
 // Clientes: sitios que hicimos para otras empresas. Va pegada a Comunidad (sin línea ni espacio extra arriba).
-// Cada tarjeta es un solo enlace al sitio: captura en ventana de navegador, nombre, rubro, resumen y lo que
-// construimos como etiquetas.
+// Basada en "Customer case studies" de Statsig (21st.dev/community/sites?site=statsig.com&section=07-section):
+// pestañas con cada cliente arriba y, debajo, el resumen con lo que construimos a la izquierda y la captura grande
+// a la derecha. Sin JavaScript se ven los dos clientes uno debajo del otro.
 import { Image } from 'astro:assets';
 import { clients } from '../data/clients';
 ---
@@ -19,35 +20,47 @@ import { clients } from '../data/clients';
       </p>
     </div>
 
-    <ul class="grid">
+    <div class="tabs reveal" role="tablist" aria-label="Clientes" data-tabs hidden>
       {clients.map((c, i) => (
-        <li class="reveal" style={`--d:${i * 80}ms`}>
-          <a class="client card spot" href={c.url} target="_blank" rel="noopener">
-            <div class="device">
-              <div class="browser" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <p>{c.host}</p>
-              </div>
-              <div class="img">
-                <Image src={c.img} alt={c.alt} widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 560px" />
-              </div>
-            </div>
-
-            <div class="body">
-              <div class="title">
-                <h3>{c.name}</h3>
-                <span class="sector">{c.sector}</span>
-              </div>
-              <p>{c.text}</p>
-              <ul class="built" aria-label="Lo que construimos">
-                {c.built.map((b) => <li>{b}</li>)}
-              </ul>
-              <span class="visit">Visitar {c.host} <span class="arrow" aria-hidden="true">↗</span></span>
-            </div>
-          </a>
-        </li>
+        <button type="button" role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <strong>{c.name}</strong>
+          <span>{c.sector}</span>
+        </button>
       ))}
-    </ul>
+    </div>
+
+    <div class="panels reveal" style="--d:80ms">
+      {clients.map((c) => (
+        <article class="panel" role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`}>
+          <div class="info">
+            <h3>{c.name}</h3>
+            <span class="sector">{c.sector}</span>
+            <p>{c.text}</p>
+            <p class="label">Lo que construimos</p>
+            <ul class="built">
+              {c.built.map((b) => (
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <a class="btn btn-ghost visit" href={c.url} target="_blank" rel="noopener">Visitar {c.host} <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+
+          <a class="shot" href={c.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="browser">
+              <span></span><span></span><span></span>
+              <p>{c.host}</p>
+            </div>
+            <div class="img">
+              <Image src={c.img} alt="" widths={[560, 900, 1300]} sizes="(max-width: 959px) 100vw, 720px" />
+            </div>
+            <span class="overlay"><span>Ver el sitio en vivo</span><span class="arrow">↗</span></span>
+          </a>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -66,46 +79,93 @@ import { clients } from '../data/clients';
   }
   @media (max-width: 959px) { .head .section-lead { margin-top: 12px; } }
 
-  .grid { list-style: none; padding: 0; display: grid; gap: 16px; }
-  @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
-  .grid > li { display: flex; }
-
-  .client {
-    display: flex; flex-direction: column; width: 100%; padding: 10px; border-radius: 22px;
-    transition: border-color .3s, transform .4s var(--ease);
+  /* Pestañas: una por cliente, con línea inferior que marca la activa */
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--color-line); margin-bottom: 32px; }
+  .tabs[hidden] { display: none; }
+  .tabs button {
+    position: relative; display: grid; gap: 2px; justify-items: start; padding: 14px 4px 18px; text-align: left;
+    background: none; border: 0; color: var(--color-muted); cursor: pointer; font: inherit; transition: color .2s;
   }
-  .client:hover { transform: translateY(-4px); }
-  .client:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: 4px; }
-
-  .device { border-radius: 14px; overflow: hidden; border: 1px solid var(--color-line-strong); }
-  .browser { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
-  .browser span { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--color-tint) 18%, transparent); }
-  .browser p { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .img { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
-  .img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .9s var(--ease); }
-  .client:hover .img :global(img) { transform: scale(1.04); }
-
-  .body { display: flex; flex-direction: column; flex: 1; padding: 20px 12px 10px; }
-  .title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-  h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
-  .sector { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent-soft); }
-  .body p { margin-top: 8px; color: var(--color-muted); font-size: 15.5px; max-width: 52ch; }
-
-  .built { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .built li {
-    padding: 5px 11px; border-radius: 999px; font-size: 13px; color: var(--color-fg);
-    border: 1px solid var(--color-line-strong); background: color-mix(in srgb, var(--color-tint) 3%, transparent);
+  .tabs strong { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+  .tabs button span { font-size: 13px; }
+  .tabs button::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px;
+    background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
   }
+  .tabs button:hover { color: var(--color-fg); }
+  .tabs button[aria-selected='true'] { color: var(--color-fg); }
+  .tabs button[aria-selected='true']::after { transform: scaleX(1); }
+  .tabs button:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: 2px; border-radius: 8px; }
 
-  .visit {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px;
-    font-size: 14.5px; font-weight: 500; color: var(--color-lavender);
-  }
+  /* Sin JS: ambos paneles uno bajo el otro. Con JS (.js-tabs) solo el activo */
+  .panels { display: grid; gap: 48px; }
+  .panels:global(.js-tabs) { gap: 0; }
+  .panel[hidden] { display: none; }
+  .panel { display: grid; gap: 28px; align-items: center; animation: fade .5s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+  @media (min-width: 960px) { .panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; } }
+
+  .info h3 { font-size: 30px; font-weight: 600; letter-spacing: -0.035em; }
+  .sector { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent-soft); }
+  .info > p:not(.label) { margin-top: 16px; color: var(--color-muted); font-size: 16px; max-width: 46ch; }
+  .label { margin-top: 26px; font-size: 13px; font-weight: 500; color: var(--color-fg); }
+  .built { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 0; border-top: 1px solid var(--color-line); }
+  .built li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--color-line); font-size: 15px; }
+  .built svg { flex: none; color: var(--color-ok); }
+  .visit { margin-top: 26px; }
   .visit .arrow { transition: transform .25s var(--ease); }
-  .client:hover .visit .arrow { transform: translate(2px, -2px); }
+  .visit:hover .arrow { transform: translate(2px, -2px); }
 
-  @media (prefers-reduced-motion: reduce) {
-    .client:hover { transform: none; }
-    .client:hover .img :global(img) { transform: none; }
+  /* Captura grande en ventana de navegador */
+  .shot {
+    position: relative; display: block; overflow: hidden; border-radius: 18px; border: 1px solid var(--color-line-strong);
+    background: var(--color-surface); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6);
   }
+  @media (max-width: 959px) { .shot { order: -1; } }
+  .browser { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
+  .browser span { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-tint) 18%, transparent); }
+  .browser p { margin-left: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); }
+  .img { overflow: hidden; aspect-ratio: 16 / 10; }
+  .img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .9s var(--ease); }
+  .overlay {
+    position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+    border-radius: 999px; font-size: 14px; font-weight: 500; color: #fff; background: rgb(9 9 15 / .7);
+    border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(10px);
+    opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .4s var(--ease);
+  }
+  .shot:hover .img :global(img) { transform: scale(1.03); }
+  .shot:hover .overlay { opacity: 1; transform: none; }
+  @media (hover: none) { .overlay { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) { .shot:hover .img :global(img) { transform: none; } .panel { animation: none; } }
 </style>
+
+<script>
+  // Pestañas accesibles: clic o flechas izquierda/derecha cambian de cliente
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
+  const panels = document.querySelector<HTMLElement>('#clientes .panels');
+  if (tabs && panels) {
+    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (btn: HTMLButtonElement, focus = false) => {
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) btn.focus();
+    };
+    tabs.hidden = false;
+    panels.classList.add('js-tabs');
+    select(buttons[0]);
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => select(b));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const n = buttons[(i + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+        select(n, true);
+      });
+    });
+  }
+</script>
