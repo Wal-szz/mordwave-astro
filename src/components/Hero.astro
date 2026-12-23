@@ -1,7 +1,15 @@
 ---
 // Hero basado en "Hero with Mockup" (21st.dev/@serafimcloud): titular grande con degradado, bajada, dos botones
 // y los 3 datos clave, con resplandor arriba y "Background Beams" (@manuarora700, Aceternity) detrás, en SVG + CSS.
-// La ventana con la agenda de ejemplo y sus tarjetas flotantes se quitaron a pedido (dic. 2026).
+// Arriba, aviso tipo "anuncio" que lleva a Ñuble Vital y, bajo los botones, fila de "logos" de los proyectos que
+// ya están en línea (estructura del hero de Rootly, 21st.dev/community/sites?site=rootly.com&section=01-section).
+// Los logos son marcas de texto con un ícono simple, en gris, que se encienden al pasar el mouse.
+
+const logos = [
+  { name: 'Ñuble Vital', href: 'https://nublevital.cl', cls: 'nv', icon: '<path d="M2 12h4l3-7 4 14 3-7h6"/>' },
+  { name: 'RESGUARD', href: 'https://resguard.cl', cls: 'rg', icon: '<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/>' },
+  { name: 'GEMA', sub: 'Projects', href: 'https://gemaprojects.com', cls: 'gm', icon: '<path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/>' },
+];
 
 // Haces de luz: subconjunto de las curvas originales de Background Beams
 const beams = Array.from({ length: 16 }, (_, i) => {
@@ -33,10 +41,11 @@ const beams = Array.from({ length: 16 }, (_, i) => {
 
   <div class="container">
     <div class="copy">
-      <span class="badge rise" style="--i:0">
-        <span class="ping" aria-hidden="true"><span></span></span>
-        Estudio de software · Chillán, Ñuble
-      </span>
+      <a class="badge rise" style="--i:0" href="#comunidad">
+        <span class="new">Nuevo</span>
+        Ñuble Vital: clima y ambiente para toda la región
+        <span class="go" aria-hidden="true">→</span>
+      </a>
       <h1 class="display rise" style="--i:1">Creamos sistemas propios para <span class="hl">resolver necesidades reales.</span></h1>
       <p class="lead rise" style="--i:2">
         Somos un equipo de ingenieros de Ñuble que diseña y programa sus propios sistemas: herramientas gratuitas
@@ -47,12 +56,20 @@ const beams = Array.from({ length: 16 }, (_, i) => {
         <a class="btn btn-ghost" href="#contacto">Conversemos</a>
       </div>
 
-      <!-- 3 datos clave, como franja -->
-      <ul class="facts rise" style="--i:4" aria-label="Datos clave">
-        <li><strong>1</strong><span>proyecto para la comunidad</span></li>
-        <li><strong>2</strong><span>empresas clientes</span></li>
-        <li><strong>3</strong><span>ingenieros en el equipo</span></li>
-      </ul>
+      <!-- Proyectos en línea, como fila de logos -->
+      <div class="logos rise" style="--i:4">
+        <p>Estudio de software de Chillán · Proyectos que ya están en línea</p>
+        <ul>
+          {logos.map((l) => (
+            <li>
+              <a class={l.cls} href={l.href} target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={l.icon} />
+                <span>{l.name}{l.sub && <small> {l.sub}</small>}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -91,10 +108,12 @@ const beams = Array.from({ length: 16 }, (_, i) => {
     border: 1px solid var(--color-line-strong); background: color-mix(in srgb, var(--color-tint) 3%, transparent);
     font-size: 13px; color: var(--color-muted);
   }
-  .ping { position: relative; display: inline-flex; width: 8px; height: 8px; }
-  .ping::before, .ping span { position: absolute; inset: 0; border-radius: 50%; background: var(--color-accent); }
-  .ping::before { content: ''; animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; opacity: .6; }
-  @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+  a.badge { padding: 4px 14px 4px 4px; color: var(--color-fg); transition: border-color .2s, background-color .2s; }
+  a.badge:hover { border-color: rgb(139 108 255 / .5); background: rgb(139 108 255 / .08); }
+  .new { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: var(--color-accent); }
+  .badge .go { color: var(--color-muted); transition: transform .25s var(--ease); }
+  a.badge:hover .go { transform: translateX(3px); color: var(--color-fg); }
+  @media (max-width: 520px) { .badge { font-size: 12px; text-align: left; } }
 
   /* Titular (H1) grande con degradado */
   .display {
@@ -108,18 +127,20 @@ const beams = Array.from({ length: 16 }, (_, i) => {
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; width: 100%; }
   @media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
 
-  .facts { list-style: none; padding: 0; margin: 44px 0 0; display: grid; width: 100%; max-width: 720px; }
-  .facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--color-line); }
-  .facts li:last-child { border-bottom: 1px solid var(--color-line); }
-  .facts strong { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .facts li:first-child strong { color: var(--color-lavender); }
-  .facts li > span { font-size: 14px; color: var(--color-muted); text-align: right; }
-  @media (min-width: 640px) {
-    .facts { grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--color-line); }
-    .facts li, .facts li:last-child { flex-direction: column; align-items: center; gap: 2px; border: 0; padding: 14px 12px; }
-    .facts li + li { border-left: 1px solid var(--color-line); }
-    .facts li > span { text-align: center; }
+  /* Fila de logos de proyectos en línea */
+  .logos { margin-top: 64px; width: 100%; }
+  .logos p { font-size: 13px; color: var(--color-muted); }
+  .logos ul { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px; }
+  .logos a {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 40px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em;
+    color: color-mix(in srgb, var(--color-fg) 48%, transparent); transition: color .3s;
   }
+  .logos a:hover { color: var(--color-fg); }
+  .logos .nv:hover svg { color: var(--color-ok); }
+  .logos .rg span { font-size: 17px; letter-spacing: .16em; font-weight: 700; }
+  .logos .gm span { letter-spacing: .04em; font-weight: 700; }
+  .logos small { font-size: 16px; font-weight: 400; letter-spacing: 0; }
+  @media (max-width: 520px) { .logos ul { gap: 8px 28px; } .logos a { font-size: 17px; } .logos .rg span { font-size: 15px; } }
 
   /* Entrada escalonada, solo con CSS (no depende de JavaScript).
      - fill-mode "backwards": el estado inicial se aplica durante la espera, y al terminar la animación el
