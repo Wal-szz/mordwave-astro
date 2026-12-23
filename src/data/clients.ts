@@ -1,16 +1,28 @@
 // Sitios hechos para clientes. Se muestran en la sección Clientes (Clients.astro).
+// `built`: lo que construimos en ese sitio (se muestra como etiquetas).
 import type { ImageMetadata } from 'astro';
 import resguard from '../assets/clientes/resguard.png';
 import gema from '../assets/clientes/gema.png';
 
-export type Client = { id: string; name: string; kind: string; text: string; url: string; host: string; img: ImageMetadata; alt: string };
+export type Client = {
+  id: string;
+  name: string;
+  sector: string;
+  text: string;
+  built: string[];
+  url: string;
+  host: string;
+  img: ImageMetadata;
+  alt: string;
+};
 
 export const clients: Client[] = [
   {
     id: 'resguard',
-    name: 'Resguard Security Services',
-    kind: 'Seguridad · Catálogo y cotizador',
-    text: 'Empresa de cámaras de seguridad y videovigilancia para hogares, negocios y espacios productivos. Su sitio reúne el catálogo de cámaras y kits con precios, un cotizador en línea y contacto directo por WhatsApp.',
+    name: 'Resguard',
+    sector: 'Seguridad y videovigilancia',
+    text: 'Empresa de cámaras de seguridad con instalación profesional para hogares, negocios y espacios productivos.',
+    built: ['Catálogo con precios', 'Cotizador en línea', 'Contacto por WhatsApp'],
     url: 'https://resguard.cl',
     host: 'resguard.cl',
     img: resguard,
@@ -19,8 +31,9 @@ export const clients: Client[] = [
   {
     id: 'gema',
     name: 'GEMA Projects',
-    kind: 'Consultoría · Sitio corporativo',
-    text: 'Consultora en gestión de proyectos y planificación estratégica para empresas e instituciones. Su sitio presenta el Método GEMA (Gobernar, Ejecutar, Medir, Actuar), sus servicios, casos y recursos, y permite agendar una reunión o pedir un diagnóstico gratuito.',
+    sector: 'Consultoría en gestión',
+    text: 'Consultora que ayuda a empresas e instituciones a convertir su estrategia en proyectos claros y medibles.',
+    built: ['Método GEMA interactivo', 'Biblioteca de recursos', 'Agenda de reuniones'],
     url: 'https://gemaprojects.com',
     host: 'gemaprojects.com',
     img: gema,
