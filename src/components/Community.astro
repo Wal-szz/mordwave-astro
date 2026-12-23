@@ -1,16 +1,20 @@
 ---
 // Comunidad: Ñuble Vital, proyecto gratuito para la región (no es un producto a la venta).
 // Texto a un lado y captura en ventana de navegador al otro (estilo heredado de "Portfolio Projects Showcase",
-// 21st.dev/@wrapcoders), con tres datos que resumen el compromiso del proyecto.
+// 21st.dev/@wrapcoders). Compromisos como sellos y, abajo, franja de funciones con íconos
+// (inspirada en "Built in the open" de Turso, 21st.dev/community/sites?site=turso.tech&section=09-section).
 import { Image } from 'astro:assets';
 import captura from '../assets/productos/nublevital.png';
 
 const url = 'https://nublevital.cl';
-const facts = [
-  { value: '21', label: 'comunas de Ñuble' },
-  { value: 'Gratis', label: 'para todos' },
-  { value: 'Sin', label: 'publicidad, registro ni seguimiento' },
+// Qué ofrece (secciones reales de nublevital.cl). Íconos de línea al estilo Lucide.
+const features = [
+  { title: 'Clima y radiación UV', text: 'El tiempo de hoy y cuándo protegerte del sol.', icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+  { title: 'Calidad del aire', text: 'Cómo está el aire en tu comuna.', icon: '<path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>' },
+  { title: 'Sismos y emergencias', text: 'Los últimos sismos y a quién llamar.', icon: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' },
+  { title: 'Farmacias de turno', text: 'Cuál está abierta hoy en tu comuna.', icon: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>' },
 ];
+const promises = ['Gratis', 'Sin publicidad', 'Sin registro', 'Sin seguimiento'];
 ---
 
 <section id="comunidad" class="section">
@@ -28,12 +32,14 @@ const facts = [
       <div class="copy">
         <span class="tag"><i aria-hidden="true"></i>En línea · Proyecto comunitario</span>
         <h3>Ñuble Vital</h3>
+        <p class="tagline">Clima y ambiente en palabras simples</p>
         <p>
-          Clima, radiación UV, calidad del aire y sismos para las 21 comunas de la Región de Ñuble, con recomendaciones
-          simples para el día a día.
+          Información útil para las 21 comunas de la Región de Ñuble, con recomendaciones simples para el día a día.
         </p>
-        <ul class="facts" aria-label="Ñuble Vital en breve">
-          {facts.map((f) => <li><strong>{f.value}</strong><span>{f.label}</span></li>)}
+        <ul class="promises" aria-label="Compromisos">
+          {promises.map((t) => (
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{t}</li>
+          ))}
         </ul>
         <a class="btn btn-primary" href={url} target="_blank" rel="noopener">Visitar nublevital.cl <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
@@ -47,6 +53,18 @@ const facts = [
           <Image src={captura} alt="" widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 640px" />
         </div>
       </a>
+
+      <ul class="features" aria-label="Qué encuentras en Ñuble Vital">
+        {features.map((f) => (
+          <li>
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
+            </span>
+            <h4>{f.title}</h4>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
     </article>
   </div>
 </section>
@@ -55,7 +73,7 @@ const facts = [
   /* Verde de Ñuble Vital como acento propio de esta tarjeta */
   .featured {
     --nv: var(--color-ok);
-    display: grid; gap: 32px; align-items: center; padding: 24px 20px; border-radius: 24px;
+    display: grid; gap: 32px; align-items: center; padding: 24px 20px; border-radius: 24px; overflow: hidden;
     background:
       radial-gradient(70% 80% at 85% 20%, rgb(62 224 143 / .10), transparent 70%),
       radial-gradient(60% 70% at 10% 100%, rgb(139 108 255 / .12), transparent 70%),
@@ -72,14 +90,40 @@ const facts = [
   .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--nv); box-shadow: 0 0 0 0 rgb(62 224 143 / .7); animation: live 1.8s ease-out infinite; }
   @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
 
-  .copy h3 { margin-top: 16px; font-size: clamp(30px, 3.6vw, 40px); font-weight: 600; letter-spacing: -0.04em; }
-  .copy > p { margin-top: 12px; color: var(--color-muted); max-width: 52ch; }
+  .copy h3 { margin-top: 18px; font-size: clamp(32px, 3.8vw, 44px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .tagline { margin-top: 8px; font-size: 17px; font-weight: 500; color: var(--nv); letter-spacing: -0.01em; }
+  .copy > p:not(.tagline) { margin-top: 14px; color: var(--color-muted); max-width: 48ch; }
 
-  .facts { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--color-line); }
-  .facts li { display: grid; gap: 2px; align-content: start; padding: 14px 12px 14px 0; }
-  .facts li + li { padding-left: 14px; border-left: 1px solid var(--color-line); }
-  .facts strong { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--color-fg); }
-  .facts span { font-size: 13px; line-height: 1.35; color: var(--color-muted); }
+  /* Compromisos como sellos con check */
+  .promises { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promises li {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 999px;
+    font-size: 13px; color: var(--color-fg); border: 1px solid var(--color-line-strong);
+    background: color-mix(in srgb, var(--color-tint) 3%, transparent);
+  }
+  .promises svg { color: var(--nv); flex: none; }
+
+  /* Funciones: franja inferior de 4 columnas en escritorio y 2 en celular/tablet, separada por líneas */
+  .features {
+    list-style: none; padding: 0; margin: 8px -20px -24px; display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--color-line);
+  }
+  @media (min-width: 640px) { .features { margin: 8px -36px -36px; } }
+  @media (min-width: 1000px) { .features { grid-column: 1 / -1; margin: 12px -44px -44px; grid-template-columns: repeat(4, 1fr); } }
+  .features li { padding: 18px 16px 20px; border-bottom: 1px solid var(--color-line); }
+  .features li:nth-child(odd) { border-right: 1px solid var(--color-line); }
+  .features li:nth-last-child(-n + 2) { border-bottom: 0; }
+  @media (min-width: 640px) { .features li { padding: 24px 28px; } }
+  @media (min-width: 1000px) {
+    .features li { border-right: 1px solid var(--color-line); padding: 26px 28px 30px; }
+    .features li:last-child { border-right: 0; }
+  }
+  .ico {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+    color: var(--nv); background: rgb(62 224 143 / .1); border: 1px solid rgb(62 224 143 / .22);
+  }
+  .features h4 { margin-top: 12px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .features p { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--color-muted); }
 
   .copy .btn { margin-top: 24px; width: 100%; }
   @media (min-width: 640px) { .copy .btn { width: auto; } }
