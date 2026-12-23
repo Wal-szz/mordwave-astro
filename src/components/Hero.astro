@@ -1,19 +1,7 @@
 ---
 // Hero basado en "Hero with Mockup" (21st.dev/@serafimcloud): titular grande con degradado, bajada, dos botones
 // y los 3 datos clave, con resplandor arriba y "Background Beams" (@manuarora700, Aceternity) detrás, en SVG + CSS.
-// Debajo, vitrina de lo que hemos hecho, como el "Hero and product demonstration" de Screen Studio
-// (21st.dev/community/sites?site=screen.studio&section=01-section): Ñuble Vital al centro y los sitios de
-// Resguard y GEMA asomándose a los lados, en ventanas de navegador que se funden con el fondo.
-import { Image } from 'astro:assets';
-import nublevital from '../assets/productos/nublevital.png';
-import resguard from '../assets/clientes/resguard.png';
-import gema from '../assets/clientes/gema.png';
-
-const shots = [
-  { cls: 'side left', img: resguard, url: 'resguard.cl', label: 'Resguard', tag: 'Cliente', href: '#clientes' },
-  { cls: 'main', img: nublevital, url: 'nublevital.cl', label: 'Ñuble Vital', tag: 'Para la comunidad', href: '#comunidad' },
-  { cls: 'side right', img: gema, url: 'gemaprojects.com', label: 'GEMA Projects', tag: 'Cliente', href: '#clientes' },
-];
+// La ventana con la agenda de ejemplo y sus tarjetas flotantes se quitaron a pedido (dic. 2026).
 
 // Haces de luz: subconjunto de las curvas originales de Background Beams
 const beams = Array.from({ length: 16 }, (_, i) => {
@@ -59,7 +47,7 @@ const beams = Array.from({ length: 16 }, (_, i) => {
         <a class="btn btn-ghost" href="#contacto">Conversemos</a>
       </div>
 
-      <!-- 3 datos clave, en una línea -->
+      <!-- 3 datos clave, como franja -->
       <ul class="facts rise" style="--i:4" aria-label="Datos clave">
         <li><strong>1</strong><span>proyecto para la comunidad</span></li>
         <li><strong>2</strong><span>empresas clientes</span></li>
@@ -67,26 +55,12 @@ const beams = Array.from({ length: 16 }, (_, i) => {
       </ul>
     </div>
   </div>
-
-  <!-- Vitrina: 3 ventanas de navegador -->
-  <div class="showcase rise" style="--i:5">
-    {shots.map((s) => (
-      <a class={`win ${s.cls}`} href={s.href} aria-label={`${s.label}: ver más`}>
-        <div class="bar" aria-hidden="true">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="url">{s.url}</span>
-          <span class="chip"><b>{s.label}</b><span>{s.tag}</span></span>
-        </div>
-        <Image src={s.img} alt={`Captura de ${s.label}`} width={1440} height={900} widths={s.cls === 'main' ? [640, 1000, 1440] : [480, 800]} sizes={s.cls === 'main' ? '(max-width: 767px) 92vw, 920px' : '560px'} format="webp" quality={82} loading={s.cls === 'main' ? 'eager' : 'lazy'} fetchpriority={s.cls === 'main' ? 'high' : 'auto'} />
-      </a>
-    ))}
-  </div>
 </section>
 
 <style>
   /* Sin la ventana, el hero termina en los datos clave: espacio arriba (bajo el menú) y abajo equilibrados */
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0 0; }
-  @media (min-width: 768px) { .hero { padding: 160px 0 0; } }
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0 64px; }
+  @media (min-width: 768px) { .hero { padding: 168px 0 120px; } }
 
   /* ---- Fondo: haces de luz + resplandor arriba ---- */
   .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -145,52 +119,6 @@ const beams = Array.from({ length: 16 }, (_, i) => {
     .facts li, .facts li:last-child { flex-direction: column; align-items: center; gap: 2px; border: 0; padding: 14px 12px; }
     .facts li + li { border-left: 1px solid var(--color-line); }
     .facts li > span { text-align: center; }
-  }
-
-  /* ---- Vitrina ---- */
-  .showcase {
-    position: relative; width: min(1240px, 100%); margin: 56px auto 0; padding: 0 16px; height: clamp(250px, 58vw, 620px);
-    /* Se funde con el fondo hacia abajo */
-    mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%);
-  }
-  @media (min-width: 768px) { .showcase { margin-top: 72px; } }
-  .win {
-    position: absolute; display: block; overflow: hidden; border-radius: 14px; text-decoration: none;
-    background: var(--color-surface); border: 1px solid var(--color-line-strong);
-    box-shadow: 0 40px 80px -20px rgb(0 0 0 / .55), 0 0 0 6px color-mix(in srgb, var(--color-tint) 3%, transparent);
-    transition: transform .6s var(--ease), opacity .4s, border-color .3s;
-  }
-  .win :global(img) { display: block; width: 100%; height: auto; }
-  .bar { display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
-  .lights { display: flex; gap: 6px; }
-  .lights i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-tint) 18%, transparent); }
-  .url {
-    flex: 0 1 260px; margin: 0 auto 0 0; padding: 3px 12px; border-radius: 6px; text-align: center;
-    font-family: var(--font-mono); font-size: 11.5px; color: var(--color-muted); background: var(--color-canvas);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .chip { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 12px; color: var(--color-muted); white-space: nowrap; }
-  .chip b { padding: 2px 9px; border-radius: 999px; font-weight: 600; color: var(--color-fg); background: rgb(139 108 255 / .28); border: 1px solid rgb(139 108 255 / .4); }
-
-  /* Ventana principal al centro, adelante */
-  .main { z-index: 2; left: 50%; top: 0; width: min(920px, calc(100% - 32px)); translate: -50% 0; }
-  /* Laterales: más chicas, más abajo, inclinadas y atenuadas */
-  .side { z-index: 1; top: 12%; width: 46%; max-width: 560px; opacity: .55; }
-  .left { left: 1%; transform: rotate(-4deg); transform-origin: right top; }
-  .right { right: 1%; transform: rotate(4deg); transform-origin: left top; }
-  @media (hover: hover) and (pointer: fine) {
-    .win:hover { border-color: rgb(139 108 255 / .5); }
-    .main:hover { transform: translateY(-6px); }
-    .side:hover { opacity: .9; }
-    .left:hover { transform: rotate(-2deg) translateY(-6px); }
-    .right:hover { transform: rotate(2deg) translateY(-6px); }
-  }
-  /* En celular solo la ventana principal */
-  @media (max-width: 767px) {
-    .side { display: none; }
-    .bar { height: 26px; } .lights i { width: 7px; height: 7px; } .url { font-size: 10px; }
-    .chip { font-size: 10.5px; } .chip > span { display: none; }
   }
 
   /* Entrada escalonada, solo con CSS (no depende de JavaScript).

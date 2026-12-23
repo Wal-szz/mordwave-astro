@@ -1,7 +1,7 @@
 ---
-// Footer basado en "Footer with Big Wordmark" (21st.dev/@vilqor/components/wordmark-footer):
-// marca, descripción y estado a la izquierda; columnas de enlaces a la derecha; barra legal; y la palabra
-// MordWave gigante al cierre, desvaneciéndose hacia abajo. Usa los mismos tokens del sitio (modo claro/oscuro).
+// Footer sobrio basado en el de Modal (21st.dev/community/sites?site=modal.com&section=13-section):
+// marca y una frase a la izquierda, columnas de enlaces a la derecha, y una barra final con redes, enlaces
+// legales y el ©. Resplandor muy suave arriba. Usa los mismos tokens del sitio (modo claro/oscuro).
 import { Image } from 'astro:assets';
 import icono from '../assets/icono.png';
 import { nav, site, waLink } from '../data/site';
@@ -40,18 +40,6 @@ const projects = [
           <span>MordWave</span>
         </a>
         <p>Estudio de software de Chillán. Creamos sistemas propios para resolver necesidades reales.</p>
-        <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
-        <div class="socials">
-          {socials.map((s) => (
-            <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={s.label}>
-              {s.fill ? (
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" set:html={s.icon} />
-              ) : (
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
-              )}
-            </a>
-          ))}
-        </div>
       </div>
 
       <nav class="cols" aria-label="Pie de página">
@@ -76,16 +64,25 @@ const projects = [
     </div>
 
     <div class="bottom">
-      <p>© {year} MordWave · Hecho en Chillán, Ñuble</p>
+      <div class="socials">
+        {socials.map((s) => (
+          <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={s.label}>
+            {s.fill ? (
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" set:html={s.icon} />
+            ) : (
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+            )}
+          </a>
+        ))}
+      </div>
       <p class="legal">
         <a href="/privacidad">Privacidad</a>
         <a href="#" data-cookies>Cookies</a>
-        <a href={toTop} class="to-top">Volver arriba <span aria-hidden="true">↑</span></a>
+        <a href={toTop}>Volver arriba ↑</a>
       </p>
+      <p class="copy">© {year} MordWave · Chillán, Ñuble</p>
     </div>
   </div>
-
-  <p class="wordmark" aria-hidden="true">MordWave</p>
 </footer>
 
 <a class="wa-float" id="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
@@ -108,57 +105,42 @@ const projects = [
 </script>
 
 <style>
-  .footer { position: relative; overflow: hidden; padding-top: 88px; border-top: 1px solid var(--color-line); }
-  @media (max-width: 767px) { .footer { padding-top: 64px; } }
-  /* Resplandor violeta suave detrás de la palabra final */
+  .footer { position: relative; overflow: hidden; padding: 72px 0 28px; border-top: 1px solid var(--color-line); }
+  @media (max-width: 767px) { .footer { padding-top: 56px; } }
+  /* Resplandor muy suave arriba a la izquierda */
   .footer::before {
-    content: ''; position: absolute; left: 50%; bottom: -20%; width: min(1100px, 120%); height: 60%; translate: -50% 0;
-    pointer-events: none; background: radial-gradient(closest-side, rgb(139 108 255 / .18), transparent); filter: blur(20px);
+    content: ''; position: absolute; left: -10%; top: -40%; width: 70%; height: 120%; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(139 108 255 / .09), transparent);
   }
 
-  .top { position: relative; display: grid; gap: 48px; }
-  @media (min-width: 960px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 64px; } }
+  .top { position: relative; display: grid; gap: 40px; }
+  @media (min-width: 900px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; } }
 
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
-  .brand img { width: 34px; height: 34px; }
-  .about > p:not(.status) { margin-top: 16px; max-width: 34ch; color: var(--color-muted); font-size: 15px; }
-  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; color: var(--color-fg); }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 rgb(62 224 143 / .6); animation: live 2s ease-out infinite; }
-  @keyframes live { to { box-shadow: 0 0 0 7px rgb(62 224 143 / 0); } }
-  .socials { display: flex; gap: 8px; margin-top: 22px; }
-  .socials a {
-    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--color-lavender);
-    border: 1px solid var(--color-line-strong); background: color-mix(in srgb, var(--color-tint) 3%, transparent);
-    transition: transform .3s var(--ease), background-color .2s, border-color .2s;
-  }
-  .socials a:hover { transform: translateY(-2px); background: rgb(139 108 255 / .16); border-color: rgb(139 108 255 / .45); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; letter-spacing: -0.03em; }
+  .brand img { width: 30px; height: 30px; }
+  .about p { margin-top: 14px; max-width: 32ch; color: var(--color-muted); font-size: 14.5px; }
 
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
   @media (min-width: 640px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  h3 { margin-bottom: 16px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
-  ul { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 15px; }
-  ul a { color: var(--color-fg); opacity: .85; overflow-wrap: anywhere; transition: color .2s, opacity .2s; }
-  ul a:hover { color: var(--color-lavender); opacity: 1; }
-  .ext { color: var(--color-muted); font-size: 13px; }
-  .loc { color: var(--color-muted); font-size: 14px; }
+  h3 { margin-bottom: 14px; font-size: 14px; font-weight: 500; color: var(--color-fg); }
+  ul { list-style: none; padding: 0; display: grid; gap: 9px; font-size: 14.5px; }
+  ul a { color: var(--color-muted); overflow-wrap: anywhere; transition: color .2s; }
+  ul a:hover { color: var(--color-fg); }
+  .ext { font-size: 12px; opacity: .7; }
+  .loc { color: var(--color-muted); }
 
   .bottom {
-    position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
-    margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--color-line); font-size: 13.5px; color: var(--color-muted);
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--color-line); font-size: 13.5px; color: var(--color-muted);
   }
+  .socials { display: flex; gap: 4px; }
+  .socials a { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--color-muted); transition: color .2s, background-color .2s; }
+  .socials a:hover { color: var(--color-fg); background: color-mix(in srgb, var(--color-tint) 6%, transparent); }
   .legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--color-muted); transition: color .2s; }
-  .legal a:hover { color: var(--color-lavender); }
-  .to-top { gap: 6px; color: var(--color-lavender) !important; }
-
-  /* Palabra gigante al cierre: ocupa el ancho y se desvanece hacia abajo, cortada por el borde */
-  .wordmark {
-    position: relative; margin: 24px 0 0; text-align: center; line-height: .78; white-space: nowrap; user-select: none;
-    font-size: min(19vw, 272px); font-weight: 700; letter-spacing: -0.06em;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--color-fg) 16%, transparent) 10%, transparent 92%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    translate: 0 14%;
-  }
+  .legal a:hover { color: var(--color-fg); }
+  .copy { margin-left: auto; }
+  @media (max-width: 639px) { .copy { margin-left: 0; width: 100%; } }
 
   /* Botón flotante de WhatsApp */
   .wa-float {
@@ -177,5 +159,4 @@ const projects = [
     .wa-float svg { width: 26px; height: 26px; }
   }
 
-  @media (prefers-reduced-motion: reduce) { .status i { animation: none; } .socials a:hover { transform: none; } }
 </style>
