@@ -1,15 +1,12 @@
 ---
 import '../styles/global.css';
-import '../styles/footer-legacy.css';
 import { site } from '../data/site';
-import { products, plans, clp } from '../data/pricing';
 import { team } from '../data/team';
 import Analytics from '../components/Analytics.astro';
 
 // Textos SEO de la home. Se usan en <title>, meta description, Open Graph, Twitter y en el JSON-LD.
-const homeTitle = 'Diseño de páginas web y landing pages en Chile | MordWave';
-const homeDescription =
-  'Diseñamos páginas web, landing pages y reservas online para pymes y emprendedores de todo Chile, desde Chillán. Precios claros y sin permanencia.';
+const homeTitle = 'MordWave | Estudio de software en Chillán, Ñuble';
+const homeDescription = 'MordWave, estudio de software de Chillán. Creamos sistemas propios como Ñuble Vital.';
 
 interface Props {
   title?: string;
@@ -24,20 +21,12 @@ const { title = homeTitle, description = homeDescription, noindex = false, schem
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // Imagen para compartir: 1200×630, el formato que esperan twitter:card "summary_large_image" y Open Graph.
 const ogImage = new URL('/og-1200x630.png', site.url).href;
-const ogImageAlt = 'MordWave: páginas web y landing pages en Chile';
+const ogImageAlt = 'MordWave, estudio de software de Chillán, Ñuble';
 
-// Precios "desde" y planes mensuales salen de src/data/pricing.ts (misma fuente que la sección de precios).
-const allPrices = products.flatMap((p) => p.sizes.map((s) => s.price));
-const offerNames: Record<string, string> = {
-  landing: 'Landing page Esencial',
-  agenda: 'Landing page + Agenda (reservas online)',
-  sitio: 'Sitio web',
-};
-
-// Datos del negocio para Google (aparecen en resultados de búsqueda)
+// Datos del estudio para Google (aparecen en resultados de búsqueda)
 const business = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Organization',
   name: 'MordWave',
   description: homeDescription,
   url: `${site.url}/`,
@@ -45,29 +34,25 @@ const business = {
   image: ogImage,
   email: site.email,
   telephone: `+${site.whatsapp}`,
-  priceRange: `${clp(Math.min(...allPrices))} - ${clp(Math.max(...allPrices))}`,
-  areaServed: 'CL',
   address: { '@type': 'PostalAddress', addressLocality: 'Chillán', addressRegion: 'Ñuble', addressCountry: 'CL' },
   sameAs: [`https://instagram.com/${site.instagram}`],
   founder: team.map((m) => ({ '@type': 'Person', name: m.name })),
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Servicios de desarrollo web',
-    itemListElement: [
-      ...products.map((p) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: offerNames[p.id] ?? p.name },
-        priceCurrency: 'CLP',
-        priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'CLP', minPrice: p.from },
-      })),
-      ...plans.map((pl) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: `Plan mensual ${pl.name}` },
-        priceCurrency: 'CLP',
-        priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'CLP', price: pl.monthly, unitText: 'MES' },
-      })),
-    ],
-  },
+};
+
+// Producto en línea: Ñuble Vital (gratis)
+const nubleVital = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Ñuble Vital',
+  url: 'https://nublevital.cl',
+  applicationCategory: 'WeatherApplication',
+  operatingSystem: 'Web',
+  description:
+    'Clima, radiación UV, calidad del aire y sismos para las 21 comunas de la Región de Ñuble, con recomendaciones simples para el día a día.',
+  inLanguage: 'es-CL',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'CLP' },
+  creator: { '@type': 'Organization', name: 'MordWave', url: `${site.url}/` },
 };
 
 const website = {
@@ -78,7 +63,7 @@ const website = {
   inLanguage: 'es-CL',
 };
 
-const jsonLd = [business, website, ...schema];
+const jsonLd = [business, website, nubleVital, ...schema];
 ---
 
 <!doctype html>

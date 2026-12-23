@@ -5,17 +5,17 @@ export const site = {
   email: 'contacto@mordwave.com',
   whatsapp: '56983960591',
   instagram: 'mordwaves',
-  location: 'Chillán, Ñuble — atendemos todo Chile',
+  location: 'Chillán, Ñuble',
 };
 
-export const waLink = (text = 'Hola, vi MordWave y me gustaría cotizar un proyecto web.') =>
+export const waLink = (text = 'Hola MordWave, vi su página y quería escribirles.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
   { href: '#inicio', label: 'Inicio' },
-  { href: '#servicios', label: 'Servicios y precios' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#proceso', label: 'Cómo trabajamos' },
+  { href: '#comunidad', label: 'Comunidad' },
+  { href: '#clientes', label: 'Clientes' },
+  { href: '#nosotros', label: 'Nosotros' },
   { href: '#equipo', label: 'Equipo' },
   { href: '#faq', label: 'Preguntas' },
   { href: '#contacto', label: 'Contacto' },

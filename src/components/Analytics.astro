@@ -50,13 +50,6 @@ const TAG_ID = 'GTM-N4CQ6FNJ';
       else if (href.indexOf('mailto:') === 0) track('click_email', { ubicacion: section });
       else if (href.indexOf('instagram.com') !== -1) track('click_instagram', { ubicacion: section });
     });
-    var form = document.getElementById('contact-form');
-    if (form) {
-      form.addEventListener('submit', function () {
-        var servicio = (new FormData(form).get('servicio') || 'sin_elegir').toString();
-        track('generate_lead', { metodo: 'formulario', servicio: servicio });
-      });
-    }
 
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}

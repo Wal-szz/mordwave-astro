@@ -1,117 +1,90 @@
 ---
-// Proceso en 4 pasos. Aquí vive la información de pago y de correcciones
-// (no se repite en otras secciones).
-// Línea de tiempo basada en "Scroll animated timeline" (21st.dev/@ibrandify): la línea central se dibuja
-// con el scroll y los pasos alternan de lado en escritorio. En celular la línea va a la izquierda.
+// "Qué nos mueve": cómo nace cada sistema, en 3 pasos.
+// Basada en "Product principles" de Linear (21st.dev/community/sites?site=linear.app&section=04-section):
+// una frase grande (la primera parte en blanco y el resto en gris) y tres columnas separadas por líneas finas,
+// cada una con su rótulo "FIG 0.x", una ilustración de líneas y el texto. En celular, las columnas se apilan.
+
+// Ilustraciones de líneas (isométricas), generadas aquí para no cargar imágenes
+const rhombus = (cx: number, cy: number, w: number, h: number) => `M${cx} ${cy - h}L${cx + w} ${cy}L${cx} ${cy + h}L${cx - w} ${cy}Z`;
+
+// 1. Escuchamos: ondas que se expanden desde un punto
+const listen = [
+  ...Array.from({ length: 6 }, (_, i) => `<ellipse cx="100" cy="78" rx="${14 + i * 15}" ry="${7 + i * 7.5}" opacity="${1 - i * 0.13}"/>`),
+  '<circle cx="100" cy="78" r="3.5" fill="currentColor" stroke="none"/>',
+  '<path d="M100 78V38" stroke-dasharray="2 4"/>',
+  '<circle cx="100" cy="34" r="4"/>',
+].join('');
+
+// 2. Construimos: capas apiladas, como piezas de un sistema
+const build = Array.from({ length: 4 }, (_, i) => {
+  const cy = 104 - i * 18;
+  return `<path d="${rhombus(100, cy, 62, 31)}" fill="var(--color-canvas)"/><path d="M38 ${cy}v6L100 ${cy + 37}l62 -31v-6"/>`;
+}).join('') + `<path d="${rhombus(100, 50, 24, 12)}" stroke-dasharray="3 3"/>`;
+
+// 3. Mejoramos: barras que van subiendo
+const improve = Array.from({ length: 9 }, (_, i) => {
+  const x = 46 + i * 13;
+  const y = 116 - i * 3;
+  const h = 14 + i * 9;
+  return `<path d="M${x} ${y}l8 -4v-${h}l-8 4Z" fill="var(--color-canvas)"/><path d="M${x} ${y - h}l-6 -3l8 -4l6 3"/>`;
+}).join('');
+
 const steps = [
-  {
-    title: 'Reunión y cotización',
-    text: 'Conversamos lo que necesitas y te enviamos una cotización con el tamaño y los extras. El proyecto se formaliza con un contrato.',
-  },
-  {
-    title: 'Contenido',
-    text: 'Con el 50% inicial comenzamos. Completas un formulario breve y nos envías logo, textos, fotos y datos. Si no tienes textos, podemos redactarlos.',
-  },
-  {
-    title: 'Diseño y revisión',
-    text: 'Te mostramos el sitio en una dirección de prueba y nos envías tus observaciones. Cada ronda de correcciones es el conjunto de comentarios que envías de una vez.',
-  },
-  {
-    title: 'Publicación',
-    text: 'Al aprobar el sitio pagas el 50% restante. Conectamos tu dominio, publicamos y comienza tu mes de soporte incluido.',
-  },
+  { title: 'Escuchamos', text: 'Conversamos con personas y negocios para entender qué les complica el día a día.', art: listen },
+  { title: 'Construimos', text: 'Diseñamos y programamos el sistema completo, de principio a fin.', art: build },
+  { title: 'Mejoramos', text: 'Lo publicamos, recibimos comentarios y seguimos afinándolo.', art: improve },
 ];
 ---
 
-<section id="proceso" class="section">
+<section id="nosotros" class="section">
   <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow">Cómo trabajamos</span>
-      <h2 class="section-title">Cómo creamos tu página web, <span class="grad">paso a paso</span></h2>
-      <p class="section-sub">De la idea a tu web publicada.</p>
-      <p class="section-lead">Todo queda por escrito desde el inicio: qué se entrega, cuánto cuesta y cuándo pagas cada parte.</p>
-    </div>
+    <span class="eyebrow reveal">Qué nos mueve</span>
+    <h2 class="statement reveal">
+      Hecho en Ñuble, pensado para la gente.{' '}
+      <span>No esperamos a que nos encarguen un proyecto: detectamos una necesidad, construimos la solución y la
+      ponemos a prueba con usuarios reales.</span>
+    </h2>
 
-    <div class="timeline" id="timeline">
-      <div class="track" aria-hidden="true"><div class="fill"></div></div>
-      <ol class="steps">
-        {steps.map((s, i) => (
-          <li class:list={['step', { right: i % 2 === 1 }]}>
-            <span class="dot" aria-hidden="true"></span>
-            <div class="content card spot">
-              <span class="num" aria-hidden="true">Paso {i + 1}</span>
-              <h3><span class="sr-only">Paso {i + 1}: </span>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step reveal" style={`--d:${i * 90}ms`}>
+          <span class="fig" aria-hidden="true">FIG 0.{i + 1}</span>
+          <svg class="art" viewBox="0 0 200 148" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true" set:html={s.art} />
+          <h3><span class="sr-only">Paso {i + 1}: </span>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
 <style>
-  .section-head.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .section-head.center .section-lead { margin-inline: auto; }
-
-  .timeline { position: relative; max-width: 980px; margin: 0 auto; }
-  .steps { list-style: none; padding: 0; display: grid; gap: 28px; }
-  @media (min-width: 900px) { .steps { gap: 56px; } }
-
-  /* Línea de fondo y línea que se dibuja con el scroll */
-  .track { position: absolute; top: 6px; bottom: 6px; left: 11px; width: 2px; border-radius: 2px; background: var(--color-line-strong); }
-  .fill { position: absolute; inset: 0; border-radius: inherit; transform-origin: top; transform: scaleY(var(--fill, 0)); background: linear-gradient(var(--color-accent-soft), var(--color-accent)); box-shadow: 0 0 12px rgb(139 108 255 / .6); }
-
-  .step { position: relative; padding-left: 44px; }
-  .dot {
-    position: absolute; left: 4px; top: 22px; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--color-surface-2); border: 2px solid var(--color-line-strong);
-    transition: background-color .4s, border-color .4s, transform .4s var(--ease), box-shadow .4s;
+  .statement {
+    max-width: 1020px; margin-top: 16px; font-size: clamp(26px, 3vw, 38px); font-weight: 600; line-height: 1.12;
+    letter-spacing: -0.035em; color: var(--color-fg); text-wrap: pretty;
   }
-  .step.active .dot { background: var(--color-canvas); border-color: var(--color-accent-soft); transform: scale(1.2); box-shadow: 0 0 0 5px rgb(139 108 255 / .18); }
+  .statement span { color: var(--color-muted); }
 
-  .content { padding: 20px 22px; border-radius: 16px; transition: border-color .4s, transform .6s var(--ease); }
-  .js .step:not(.active) .content { transform: translateY(10px); }
-  .step.active .content { border-color: rgb(139 108 255 / .35); }
-  .num {
-    display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px;
-    border: 1px solid var(--color-line-strong); background: var(--color-surface-2);
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--color-muted);
+  .steps { list-style: none; padding: 0; margin-top: 56px; display: grid; border-top: 1px solid var(--color-line); }
+  @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 72px; } }
+  .step { display: flex; flex-direction: column; padding: 22px 4px 28px; }
+  @media (max-width: 819px) { .step + .step { border-top: 1px solid var(--color-line); } }
+  @media (min-width: 820px) {
+    .step { padding: 22px 28px 8px; }
+    .step:first-child { padding-left: 0; }
+    .step + .step { border-left: 1px solid var(--color-line); }
   }
-  .step.active .num { color: var(--color-lavender); border-color: rgb(139 108 255 / .4); }
-  .content h3 { font-size: 21px; font-weight: 600; margin-bottom: 6px; }
-  .content p { color: var(--color-muted); font-size: 15.5px; }
+  .fig { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; color: color-mix(in srgb, var(--color-muted) 70%, transparent); }
 
-  /* Escritorio: línea al centro y pasos alternados */
-  @media (min-width: 900px) {
-    .track { left: 50%; translate: -50% 0; }
-    .step { padding-left: 0; width: 50%; padding-right: 48px; }
-    .step.right { margin-left: 50%; padding-right: 0; padding-left: 48px; }
-    .dot { left: auto; right: -8px; }
-    .step.right .dot { right: auto; left: -8px; }
-    .step:not(.right) .content { text-align: right; }
-    .content { padding: 24px 26px; }
+  .art {
+    width: 100%; max-width: 300px; height: auto; margin: 20px auto 28px; color: color-mix(in srgb, var(--color-fg) 38%, transparent);
+    transition: color .5s, transform .6s var(--ease);
   }
-  @media (prefers-reduced-motion: reduce) { .js .step:not(.active) .content { transform: none; } }
+  @media (max-width: 819px) { .art { max-width: 230px; margin: 12px auto 20px; } }
+  .step:hover .art { color: var(--color-lavender); transform: translateY(-4px); }
+
+  .step h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+  .step p { margin-top: 6px; color: var(--color-muted); font-size: 15px; max-width: 34ch; }
+
+  @media (prefers-reduced-motion: reduce) { .step:hover .art { transform: none; } }
 </style>
-
-<script>
-  // Dibuja la línea y activa los pasos según el scroll (punto de referencia: el medio de la pantalla)
-  const tl = document.getElementById('timeline')!;
-  const fill = tl.querySelector<HTMLElement>('.fill')!;
-  const steps = [...tl.querySelectorAll<HTMLElement>('.step')];
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const r = tl.getBoundingClientRect();
-    const mid = innerHeight * 0.55;
-    fill.style.setProperty('--fill', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
-    for (const s of steps) {
-      const d = s.querySelector('.dot')!.getBoundingClientRect();
-      s.classList.toggle('active', d.top + d.height / 2 < mid);
-    }
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
-</script>
