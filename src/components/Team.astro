@@ -1,8 +1,7 @@
 ---
-// Equipo basado en "Team Grid Section" (21st.dev/@shadcnspace/components/team-02): retratos verticales grandes,
-// sin caja alrededor, y debajo nombre, cargo, especialidad y descripción. Título y bajada lado a lado, como en
-// las otras secciones. Con mouse, la foto pasa de gris a color (efecto de "Team Showcase", 21st.dev/@makviesainte).
-// En celular, carrusel horizontal con la siguiente persona asomándose (.snap-carousel en global.css).
+// Equipo basado en "Team Showcase" (21st.dev/@makviesainte/components/team-showcase): un retrato grande a un
+// lado y la lista de integrantes al otro. Al pasar el mouse o tocar un nombre, cambia el retrato y se abre su
+// descripción. Sin JavaScript se ven todas las descripciones y el primer retrato.
 import { Image } from 'astro:assets';
 import { team } from '../data/team';
 ---
@@ -20,30 +19,40 @@ import { team } from '../data/team';
       </p>
     </div>
 
-    <div class="team-carousel" data-carousel>
-      <ul class="people snap-carousel" data-track aria-label="Integrantes del equipo" tabindex="0">
+    <div class="showcase reveal" data-team>
+      <div class="stage">
         {team.map((m, i) => (
-          <li class="person reveal" style={`--d:${i * 90}ms`}>
-            <div class="photo">
-              {m.photo ? (
-                <Image src={m.photo} alt={`Foto de ${m.name}`} width={640} height={800} fit="cover" format="webp" quality={86} widths={[360, 640]} sizes="(max-width: 767px) 80vw, 380px" />
-              ) : (
-                <div class="initial" aria-hidden="true"><span>{m.name.charAt(0)}</span></div>
-              )}
-              <span class="idx" aria-hidden="true">0{i + 1}</span>
-            </div>
-            <div class="body">
-              <div class="name">
-                <h3>{m.name}</h3>
-                <p class="role">{m.role ?? 'Rol por definir'}</p>
+          <figure class:list={['portrait', { on: i === 0 }]} data-portrait={m.id}>
+            {m.photo ? (
+              <Image src={m.photo} alt={`Foto de ${m.name}`} width={720} height={900} fit="cover" format="webp" quality={86} widths={[400, 720]} sizes="(max-width: 899px) 92vw, 520px" />
+            ) : (
+              <div class="initial" aria-hidden="true"><span>{m.name.charAt(0)}</span></div>
+            )}
+            <figcaption><span>0{i + 1}</span>{m.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <ul class="list">
+        {team.map((m, i) => (
+          <li class:list={['row', { on: i === 0 }]} data-member={m.id}>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`bio-${m.id}`}>
+              <span class="num" aria-hidden="true">0{i + 1}</span>
+              <span class="who">
+                <strong>{m.name}</strong>
+                <span>{m.role ?? 'Rol por definir'}</span>
+              </span>
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="more" id={`bio-${m.id}`}>
+              <div>
+                {m.studies && <p class="studies">{m.studies}</p>}
+                {m.bio && <p class="bio">{m.bio}</p>}
               </div>
-              {m.studies && <p class="studies">{m.studies}</p>}
-              {m.bio && <p class="bio">{m.bio}</p>}
             </div>
           </li>
         ))}
       </ul>
-      <div class="dots" data-dots></div>
     </div>
   </div>
 </section>
@@ -57,50 +66,81 @@ import { team } from '../data/team';
   }
   @media (max-width: 959px) { .head .section-lead { margin-top: 12px; } }
 
-  /* Escritorio y tablet: 3 columnas iguales. Celular: carrusel (global.css) */
-  @media (min-width: 768px) {
-    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  }
-  @media (min-width: 1100px) { .people { gap: 32px; } }
+  .showcase { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .showcase { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; } }
 
-  .person { display: flex; flex-direction: column; }
+  /* Retratos apilados: solo se ve el activo (fundido) */
+  .stage { position: relative; aspect-ratio: 4 / 5; max-width: 520px; width: 100%; border-radius: 24px; overflow: hidden; border: 1px solid var(--color-line-strong); background: var(--color-surface-2); }
+  @media (max-width: 899px) { .stage { aspect-ratio: 1; max-width: none; } }
+  .portrait { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s var(--ease), transform 1s var(--ease); transform: scale(1.04); }
+  .portrait.on { opacity: 1; transform: none; }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .portrait::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(180deg, transparent, rgb(9 9 15 / .7)); }
+  figcaption {
+    position: absolute; z-index: 1; left: 20px; bottom: 18px; display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; color: #fff;
+  }
+  figcaption span { font-family: var(--font-mono); font-size: 12px; font-weight: 400; padding: 3px 9px; border-radius: 999px; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .18); }
+  .initial { display: grid; place-items: center; height: 100%; }
+  .initial span { display: grid; place-items: center; width: 40%; aspect-ratio: 1; border-radius: 50%; font-size: 56px; font-weight: 600; color: var(--color-lavender); background: rgb(139 108 255 / .14); border: 1px solid rgb(139 108 255 / .35); }
 
-  /* Retrato vertical 4:5 con borde fino y número arriba a la derecha */
-  .photo {
-    position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 20px;
-    background: var(--color-surface-2); border: 1px solid var(--color-line);
+  /* Lista de integrantes */
+  .list { list-style: none; padding: 0; border-top: 1px solid var(--color-line); }
+  .row { border-bottom: 1px solid var(--color-line); }
+  .row button {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; gap: 12px; width: 100%;
+    padding: 22px 0; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
   }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: filter .6s, transform .9s var(--ease); }
-  /* Degradado inferior: integra la foto con el fondo oscuro */
-  .photo::after {
-    content: ''; position: absolute; inset: auto 0 0; height: 35%; pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgb(9 9 15 / .55));
+  .row button:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: 2px; border-radius: 8px; }
+  .num { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); transition: color .3s; }
+  .who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  .who strong {
+    font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1;
+    color: color-mix(in srgb, var(--color-fg) 45%, transparent); transition: color .3s;
   }
-  .idx {
-    position: absolute; z-index: 1; top: 14px; right: 14px; padding: 4px 10px; border-radius: 999px;
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: #ededf3;
-    background: rgb(9 9 15 / .55); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(8px);
-  }
-  .initial { display: grid; place-items: center; height: 100%; background: radial-gradient(circle at 50% 40%, rgb(139 108 255 / .22), transparent 70%); }
-  .initial span {
-    display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; font-size: 56px; font-weight: 600;
-    color: var(--color-lavender); background: rgb(139 108 255 / .14); border: 1px solid rgb(139 108 255 / .35);
-  }
-  /* Con mouse: gris hasta que pasas por la persona */
-  @media (hover: hover) and (pointer: fine) {
-    .photo :global(img) { filter: grayscale(1) brightness(.88); }
-    .person:hover .photo :global(img) { filter: none; transform: scale(1.04); }
-  }
+  .who > span { font-size: 14.5px; color: var(--color-muted); }
+  .row.on .num { color: var(--color-lavender); }
+  .row.on .who strong, .row button:hover .who strong { color: var(--color-fg); }
+  .row.on .who > span { color: var(--color-lavender); }
 
-  .body { padding: 20px 4px 0; }
-  .name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
-  h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
-  .role { font-size: 14.5px; font-weight: 500; color: var(--color-lavender); }
-  .studies {
-    margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--color-line);
-    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: var(--color-accent-soft);
-  }
-  .bio { margin-top: 8px; color: var(--color-muted); font-size: 15px; }
+  /* "+" que gira a "×" */
+  .plus { position: relative; width: 14px; height: 14px; justify-self: end; color: var(--color-muted); transition: transform .35s var(--ease), color .3s; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: currentColor; border-radius: 2px; }
+  .plus::before { width: 14px; height: 1.6px; }
+  .plus::after { width: 1.6px; height: 14px; }
+  .row.on .plus { transform: rotate(45deg); color: var(--color-lavender); }
 
-  @media (prefers-reduced-motion: reduce) { .person:hover .photo :global(img) { transform: none; } }
+  /* Descripción que se abre (grid 0fr → 1fr) */
+  .more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease); }
+  .more > div { overflow: hidden; padding-left: 56px; }
+  .showcase:global(.js) .row:not(.on) .more { grid-template-rows: 0fr; }
+  .studies { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-accent-soft); }
+  .bio { margin-top: 8px; padding-bottom: 24px; color: var(--color-muted); font-size: 15.5px; max-width: 56ch; }
+  @media (max-width: 520px) { .row button { grid-template-columns: 32px minmax(0, 1fr) 16px; } .more > div { padding-left: 44px; } }
+
+  @media (prefers-reduced-motion: reduce) { .portrait, .more { transition: none; } }
 </style>
+
+<script>
+  // Al pasar el mouse (con puntero fino) o al tocar/clic en un nombre, se activa esa persona
+  const root = document.querySelector<HTMLElement>('[data-team]');
+  if (root) {
+    root.classList.add('js');
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-member]')];
+    const portraits = [...root.querySelectorAll<HTMLElement>('[data-portrait]')];
+    const activate = (id: string) => {
+      rows.forEach((r) => {
+        const on = r.dataset.member === id;
+        r.classList.toggle('on', on);
+        r.querySelector('button')!.setAttribute('aria-expanded', String(on));
+      });
+      portraits.forEach((p) => p.classList.toggle('on', p.dataset.portrait === id));
+    };
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    rows.forEach((r) => {
+      const id = r.dataset.member!;
+      r.querySelector('button')!.addEventListener('click', () => activate(id));
+      r.addEventListener('mouseenter', () => { if (fine.matches) activate(id); });
+    });
+  }
+</script>
