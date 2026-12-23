@@ -13,8 +13,8 @@ const channels = [
 
 <!-- Basado en "Contact with Globe" (21st.dev/@scrollxui): encabezado centrado y, debajo, los canales con un
      globo de líneas (centrado en Chile) a un lado y el formulario en una tarjeta al otro.
-     El formulario arma el mensaje y abre WhatsApp. Sirve de lista de espera: los botones de Productos
-     llegan aquí con data-interest y dejan marcada la opción. -->
+     El formulario arma el mensaje y abre WhatsApp. Sirve de lista de espera: un enlace con data-interest
+     que lleve aquí deja marcada la opción. -->
 <section id="contacto" class="section">
   <div class="container">
     <div class="head reveal">
@@ -177,7 +177,7 @@ const channels = [
     return `Hola MordWave, soy ${nombre} y me interesa ${interes}. ¡Avísenme!`;
   };
 
-  // Botones de Productos ("Avísame…", "Quiero probarlo…"): dejan marcada su opción al llegar aquí
+  // Enlaces con data-interest: dejan marcada su opción al llegar aquí
   document.querySelectorAll<HTMLAnchorElement>('a[data-interest]').forEach((a) => {
     a.addEventListener('click', () => {
       const radio = form.querySelector<HTMLInputElement>(`input[name="interes"][value="${a.dataset.interest}"]`);

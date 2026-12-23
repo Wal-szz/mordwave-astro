@@ -10,7 +10,7 @@ export const faqs = [
   },
   {
     q: '¿Ñuble Vital tiene algún costo?',
-    a: 'No. Es gratis, no tiene publicidad y no pide registro.',
+    a: 'No. Es un proyecto para la comunidad: gratis, sin publicidad y sin registro. No lo vendemos ni pensamos hacerlo.',
   },
   {
     q: 'Tengo una necesidad que ningún sistema resuelve. ¿Puedo contarles?',

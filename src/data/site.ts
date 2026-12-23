@@ -13,7 +13,7 @@ export const waLink = (text = 'Hola MordWave, vi su página y quería escribirle
 
 export const nav = [
   { href: '#inicio', label: 'Inicio' },
-  { href: '#productos', label: 'Productos' },
+  { href: '#comunidad', label: 'Comunidad' },
   { href: '#clientes', label: 'Clientes' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#equipo', label: 'Equipo' },
@@ -21,7 +21,7 @@ export const nav = [
   { href: '#contacto', label: 'Contacto' },
 ];
 
-// Opciones de "¿Qué te interesa?" en el formulario de Contacto. Los botones de Productos
+// Opciones de "¿Qué te interesa?" en el formulario de Contacto. Botones con data-interest
 // marcan una de ellas al llevar a la lista de espera (data-interest con el mismo texto).
 export const interests = [
   'Resward',

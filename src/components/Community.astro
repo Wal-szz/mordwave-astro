@@ -1,0 +1,101 @@
+---
+// Comunidad: Ñuble Vital, proyecto gratuito para la región (no es un producto a la venta).
+// Texto a un lado y captura en ventana de navegador al otro (estilo heredado de "Portfolio Projects Showcase",
+// 21st.dev/@wrapcoders), con tres datos que resumen el compromiso del proyecto.
+import { Image } from 'astro:assets';
+import captura from '../assets/productos/nublevital.png';
+
+const url = 'https://nublevital.cl';
+const facts = [
+  { value: '21', label: 'comunas de Ñuble' },
+  { value: 'Gratis', label: 'para todos' },
+  { value: 'Sin', label: 'publicidad, registro ni seguimiento' },
+];
+---
+
+<section id="comunidad" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Para la comunidad</span>
+      <h2 class="section-title">Hecho para Ñuble, <span class="grad">abierto a todos</span></h2>
+      <p class="section-lead">
+        Además de nuestros sistemas, creamos herramientas gratuitas para la gente de la región. No las vendemos: las
+        hacemos porque nos importa el lugar donde vivimos.
+      </p>
+    </div>
+
+    <article class="featured card edge reveal">
+      <div class="copy">
+        <span class="tag"><i aria-hidden="true"></i>En línea · Proyecto comunitario</span>
+        <h3>Ñuble Vital</h3>
+        <p>
+          Clima, radiación UV, calidad del aire y sismos para las 21 comunas de la Región de Ñuble, con recomendaciones
+          simples para el día a día.
+        </p>
+        <ul class="facts" aria-label="Ñuble Vital en breve">
+          {facts.map((f) => <li><strong>{f.value}</strong><span>{f.label}</span></li>)}
+        </ul>
+        <a class="btn btn-primary" href={url} target="_blank" rel="noopener">Visitar nublevital.cl <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <a class="device" href={url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <div class="browser">
+          <span></span><span></span><span></span>
+          <p>nublevital.cl</p>
+        </div>
+        <div class="img">
+          <Image src={captura} alt="" widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 640px" />
+        </div>
+      </a>
+    </article>
+  </div>
+</section>
+
+<style>
+  /* Verde de Ñuble Vital como acento propio de esta tarjeta */
+  .featured {
+    --nv: var(--color-ok);
+    display: grid; gap: 32px; align-items: center; padding: 24px 20px; border-radius: 24px;
+    background:
+      radial-gradient(70% 80% at 85% 20%, rgb(62 224 143 / .10), transparent 70%),
+      radial-gradient(60% 70% at 10% 100%, rgb(139 108 255 / .12), transparent 70%),
+      linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  }
+  @media (min-width: 640px) { .featured { padding: 36px; } }
+  @media (min-width: 1000px) { .featured { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 44px; } }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--nv); border: 1px solid rgb(62 224 143 / .35); background: rgb(62 224 143 / .08);
+  }
+  .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--nv); box-shadow: 0 0 0 0 rgb(62 224 143 / .7); animation: live 1.8s ease-out infinite; }
+  @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
+
+  .copy h3 { margin-top: 16px; font-size: clamp(30px, 3.6vw, 40px); font-weight: 600; letter-spacing: -0.04em; }
+  .copy > p { margin-top: 12px; color: var(--color-muted); max-width: 52ch; }
+
+  .facts { list-style: none; padding: 0; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--color-line); }
+  .facts li { display: grid; gap: 2px; align-content: start; padding: 14px 12px 14px 0; }
+  .facts li + li { padding-left: 14px; border-left: 1px solid var(--color-line); }
+  .facts strong { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--color-fg); }
+  .facts span { font-size: 13px; line-height: 1.35; color: var(--color-muted); }
+
+  .copy .btn { margin-top: 24px; width: 100%; }
+  @media (min-width: 640px) { .copy .btn { width: auto; } }
+
+  .device {
+    display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-line-strong);
+    box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--color-shadow) 90%, transparent), 0 0 60px -24px rgb(62 224 143 / .45);
+    transform: perspective(1400px) rotateX(4deg) rotateY(-6deg); transition: transform .6s var(--ease);
+  }
+  .device:hover { transform: none; }
+  .browser { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
+  .browser span { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-tint) 18%, transparent); }
+  .browser p { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--color-muted); }
+  .img { overflow: hidden; }
+  .img :global(img) { width: 100%; height: auto; display: block; transition: transform .8s var(--ease); }
+  .device:hover .img :global(img) { transform: scale(1.03); }
+
+  @media (prefers-reduced-motion: reduce) { .device { transform: none; } .tag i { animation: none; } }
+</style>
