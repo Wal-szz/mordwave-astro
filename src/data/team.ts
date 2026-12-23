@@ -36,9 +36,4 @@ export const team: Member[] = [
     studies: 'Ingeniero Informático · Control de calidad',
     bio: 'Verifica la calidad de cada producto: hace pruebas, detecta errores y se asegura de que cada sistema funcione bien en distintos dispositivos antes de publicarlo.',
   },
-  {
-    // Pendiente: apellido, rol y foto de Luis
-    id: 'luis',
-    name: 'Luis',
-  },
 ];

@@ -1,5 +1,5 @@
 ---
-// Equipo: 4 tarjetas iguales (2 por fila en tablet, 4 en escritorio) (foto arriba, nombre, cargo, especialidad y descripción),
+// Equipo: 3 tarjetas iguales lado a lado (foto arriba, nombre, cargo, especialidad y descripción),
 // todas de la misma altura. En celular, carrusel horizontal con la siguiente tarjeta asomándose.
 // Con mouse, la foto pasa de gris a color al pasar por la tarjeta (efecto de "Team Showcase", 21st.dev/@makviesainte).
 import { Image } from 'astro:assets';
@@ -41,11 +41,10 @@ import { team } from '../data/team';
 
 <style>
   /* Celular: carrusel común (.snap-carousel en global.css): las tarjetas con el mismo ancho y la misma
-     altura (la de la más alta). Desde 768px: 2 columnas; desde 1100px: 4, todas de la misma altura. */
+     altura (la de la más alta). Desde 768px: 3 columnas iguales, también de la misma altura. */
   @media (min-width: 768px) {
-    .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   }
-  @media (min-width: 1100px) { .people { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   /* La tarjeta ocupa toda la altura de su fila; la foto tiene el mismo alto en las 3 y el texto va arriba */
   .person { display: flex; flex-direction: column; padding: 12px; border-radius: 20px; height: 100%; }

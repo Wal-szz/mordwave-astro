@@ -30,7 +30,6 @@ const promises = ['Gratis', 'Sin publicidad', 'Sin registro', 'Sin seguimiento']
 
     <article class="featured card edge reveal">
       <div class="copy">
-        <span class="tag"><i aria-hidden="true"></i>En línea · Proyecto comunitario</span>
         <h3>Ñuble Vital</h3>
         <p class="tagline">Clima y ambiente en palabras simples</p>
         <p>
@@ -82,15 +81,7 @@ const promises = ['Gratis', 'Sin publicidad', 'Sin registro', 'Sin seguimiento']
   @media (min-width: 640px) { .featured { padding: 36px; } }
   @media (min-width: 1000px) { .featured { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 44px; } }
 
-  .tag {
-    display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px;
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-    color: var(--nv); border: 1px solid rgb(62 224 143 / .35); background: rgb(62 224 143 / .08);
-  }
-  .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--nv); box-shadow: 0 0 0 0 rgb(62 224 143 / .7); animation: live 1.8s ease-out infinite; }
-  @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
-
-  .copy h3 { margin-top: 18px; font-size: clamp(32px, 3.8vw, 44px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .copy h3 { margin-top: 0; font-size: clamp(32px, 3.8vw, 44px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
   .tagline { margin-top: 8px; font-size: 17px; font-weight: 500; color: var(--nv); letter-spacing: -0.01em; }
   .copy > p:not(.tagline) { margin-top: 14px; color: var(--color-muted); max-width: 48ch; }
 
@@ -141,5 +132,5 @@ const promises = ['Gratis', 'Sin publicidad', 'Sin registro', 'Sin seguimiento']
   .img :global(img) { width: 100%; height: auto; display: block; transition: transform .8s var(--ease); }
   .device:hover .img :global(img) { transform: scale(1.03); }
 
-  @media (prefers-reduced-motion: reduce) { .device { transform: none; } .tag i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .device { transform: none; } }
 </style>
