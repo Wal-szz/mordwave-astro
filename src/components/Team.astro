@@ -1,33 +1,42 @@
 ---
-// Equipo: 3 tarjetas iguales lado a lado (foto arriba, nombre, cargo, especialidad y descripción),
-// todas de la misma altura. En celular, carrusel horizontal con la siguiente tarjeta asomándose.
-// Con mouse, la foto pasa de gris a color al pasar por la tarjeta (efecto de "Team Showcase", 21st.dev/@makviesainte).
+// Equipo basado en "Team Grid Section" (21st.dev/@shadcnspace/components/team-02): retratos verticales grandes,
+// sin caja alrededor, y debajo nombre, cargo, especialidad y descripción. Título y bajada lado a lado, como en
+// las otras secciones. Con mouse, la foto pasa de gris a color (efecto de "Team Showcase", 21st.dev/@makviesainte).
+// En celular, carrusel horizontal con la siguiente persona asomándose (.snap-carousel en global.css).
 import { Image } from 'astro:assets';
 import { team } from '../data/team';
 ---
 
 <section id="equipo" class="section">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Equipo</span>
-      <h2 class="section-title">Quiénes estamos <span class="grad">detrás</span></h2>
-      <p class="section-lead">Un equipo pequeño de Chillán que se encarga de cada producto de principio a fin.</p>
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Equipo</span>
+        <h2 class="section-title">Quiénes estamos <span class="grad">detrás</span></h2>
+      </div>
+      <p class="section-lead">
+        Un equipo pequeño de Chillán que se encarga de cada producto de principio a fin. Hablas directo con quienes lo
+        construyen.
+      </p>
     </div>
 
     <div class="team-carousel" data-carousel>
       <ul class="people snap-carousel" data-track aria-label="Integrantes del equipo" tabindex="0">
         {team.map((m, i) => (
-          <li class="person card spot edge reveal" style={`--d:${i * 80}ms`}>
+          <li class="person reveal" style={`--d:${i * 90}ms`}>
             <div class="photo">
               {m.photo ? (
-                <Image src={m.photo} alt={`Foto de ${m.name}`} width={504} height={504} format="webp" quality={88} widths={[320, 504]} sizes="(max-width: 899px) 80vw, 360px" />
+                <Image src={m.photo} alt={`Foto de ${m.name}`} width={640} height={800} fit="cover" format="webp" quality={86} widths={[360, 640]} sizes="(max-width: 767px) 80vw, 380px" />
               ) : (
                 <div class="initial" aria-hidden="true"><span>{m.name.charAt(0)}</span></div>
               )}
+              <span class="idx" aria-hidden="true">0{i + 1}</span>
             </div>
             <div class="body">
-              <h3>{m.name}</h3>
-              {m.role ? <p class="role">{m.role}</p> : <p class="role soon">Rol por definir</p>}
+              <div class="name">
+                <h3>{m.name}</h3>
+                <p class="role">{m.role ?? 'Rol por definir'}</p>
+              </div>
               {m.studies && <p class="studies">{m.studies}</p>}
               {m.bio && <p class="bio">{m.bio}</p>}
             </div>
@@ -40,41 +49,58 @@ import { team } from '../data/team';
 </section>
 
 <style>
-  /* Celular: carrusel común (.snap-carousel en global.css): las tarjetas con el mismo ancho y la misma
-     altura (la de la más alta). Desde 768px: 3 columnas iguales, también de la misma altura. */
-  @media (min-width: 768px) {
-    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .head { display: grid; gap: 4px; margin-bottom: 40px; }
+  .head .section-title { margin-bottom: 0; }
+  @media (min-width: 960px) {
+    .head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 56px; }
+    .head .section-lead { padding-bottom: 6px; }
   }
+  @media (max-width: 959px) { .head .section-lead { margin-top: 12px; } }
 
-  /* La tarjeta ocupa toda la altura de su fila; la foto tiene el mismo alto en las 3 y el texto va arriba */
-  .person { display: flex; flex-direction: column; padding: 12px; border-radius: 20px; height: 100%; }
-  .photo {
-    flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; background: var(--color-surface-2);
-    border: 1px solid var(--color-line);
+  /* Escritorio y tablet: 3 columnas iguales. Celular: carrusel (global.css) */
+  @media (min-width: 768px) {
+    .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
   }
-  @media (min-width: 900px) { .photo { aspect-ratio: 4 / 3; } }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; transition: filter .5s, transform .8s var(--ease); }
-  /* Sin foto: círculo con la inicial */
+  @media (min-width: 1100px) { .people { gap: 32px; } }
+
+  .person { display: flex; flex-direction: column; }
+
+  /* Retrato vertical 4:5 con borde fino y número arriba a la derecha */
+  .photo {
+    position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 20px;
+    background: var(--color-surface-2); border: 1px solid var(--color-line);
+  }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: filter .6s, transform .9s var(--ease); }
+  /* Degradado inferior: integra la foto con el fondo oscuro */
+  .photo::after {
+    content: ''; position: absolute; inset: auto 0 0; height: 35%; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgb(9 9 15 / .55));
+  }
+  .idx {
+    position: absolute; z-index: 1; top: 14px; right: 14px; padding: 4px 10px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: #ededf3;
+    background: rgb(9 9 15 / .55); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(8px);
+  }
   .initial { display: grid; place-items: center; height: 100%; background: radial-gradient(circle at 50% 40%, rgb(139 108 255 / .22), transparent 70%); }
   .initial span {
-    display: grid; place-items: center; width: 42%; max-width: 128px; aspect-ratio: 1; border-radius: 50%;
-    font-size: clamp(40px, 5vw, 56px); font-weight: 600; letter-spacing: -0.03em; color: var(--color-lavender);
-    background: rgb(139 108 255 / .14); border: 1px solid rgb(139 108 255 / .35);
+    display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; font-size: 56px; font-weight: 600;
+    color: var(--color-lavender); background: rgb(139 108 255 / .14); border: 1px solid rgb(139 108 255 / .35);
   }
-  /* Con mouse: gris hasta que pasas por la tarjeta (solo cambia el color, nada se mueve de lugar) */
+  /* Con mouse: gris hasta que pasas por la persona */
   @media (hover: hover) and (pointer: fine) {
-    .photo :global(img) { filter: grayscale(1) brightness(.85); }
-    .person:hover .photo :global(img) { filter: none; transform: scale(1.03); }
+    .photo :global(img) { filter: grayscale(1) brightness(.88); }
+    .person:hover .photo :global(img) { filter: none; transform: scale(1.04); }
   }
 
-  .body { display: flex; flex-direction: column; flex: 1; padding: 16px 8px 8px; }
-  h3 { font-size: 20px; font-weight: 600; }
-  .role {
-    align-self: flex-start; margin-top: 8px; padding: 3px 10px; border-radius: 999px;
-    font-size: 13px; font-weight: 500; background: rgb(139 108 255 / .14); color: var(--color-lavender);
-    border: 1px solid rgb(139 108 255 / .28);
+  .body { padding: 20px 4px 0; }
+  .name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+  .role { font-size: 14.5px; font-weight: 500; color: var(--color-lavender); }
+  .studies {
+    margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--color-line);
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: var(--color-accent-soft);
   }
-  .role.soon { background: transparent; border-style: dashed; color: var(--color-muted); }
-  .studies { margin-top: 10px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: var(--color-accent-soft); }
-  .bio { margin-top: 10px; color: var(--color-muted); font-size: 14.5px; }
+  .bio { margin-top: 8px; color: var(--color-muted); font-size: 15px; }
+
+  @media (prefers-reduced-motion: reduce) { .person:hover .photo :global(img) { transform: none; } }
 </style>
