@@ -1,26 +1,35 @@
 ---
-// Contacto sin formulario, basado en "Contact Card" (21st.dev/@shaban/components/contact-card): un recuadro con
-// marcas "+" en las esquinas, partido por una línea. A la izquierda título, bajada y botón de WhatsApp; a la
-// derecha los canales en celdas 2×2 (en vez del formulario del original). El correo se puede copiar con un clic.
+// Contacto: a la izquierda título, bajada y canales; a la derecha una ventana de chat que funciona de verdad.
+// Basada en "Chat thread" (21st.dev/@xevrion/components/xevrion-chat-thread) y "Quick Replies"
+// (21st.dev/@aadixc0de/components/quick-replies): MordWave saluda, ofrece respuestas rápidas (cada una abre WhatsApp
+// con ese mensaje ya escrito) y abajo hay un campo para escribir lo que quieras. El campo es un formulario GET a
+// wa.me con el parámetro "text", así funciona incluso sin JavaScript y no guarda nada en ningún servidor.
+import { Image } from 'astro:assets';
+import icono from '../assets/icono.png';
 import { site, waLink } from '../data/site';
 
 const waIcon =
   '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.6Z"/>';
 
 const channels = [
-  { label: 'WhatsApp', value: '+56 9 8396 0591', note: 'La forma más rápida', href: waLink(), fill: true, icon: waIcon, wa: true },
-  { label: 'Correo', value: site.email, note: 'Para algo más largo', copy: site.email, href: `mailto:${site.email}`, icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>' },
-  { label: 'Instagram', value: `@${site.instagram}`, note: 'Novedades del estudio', href: `https://instagram.com/${site.instagram}`, icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>' },
-  { label: 'Dónde estamos', value: site.location, note: 'Región de Ñuble, Chile', icon: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>' },
+  { label: 'WhatsApp', value: '+56 9 8396 0591', href: waLink(), fill: true, icon: waIcon, wa: true },
+  { label: 'Correo', value: site.email, href: `mailto:${site.email}`, icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>' },
+  { label: 'Instagram', value: `@${site.instagram}`, href: `https://instagram.com/${site.instagram}`, icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>' },
+  { label: 'Dónde estamos', value: site.location, icon: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>' },
+];
+
+// Respuestas rápidas: cada una abre WhatsApp con el mensaje ya escrito
+const replies = [
+  { label: 'Tengo una idea para Ñuble', text: 'Hola MordWave, tengo una idea para Ñuble y me gustaría contárselas.' },
+  { label: 'Quiero saber de Ñuble Vital', text: 'Hola MordWave, quería preguntarles por Ñuble Vital.' },
+  { label: 'Ya soy cliente', text: 'Hola MordWave, ya soy cliente y necesito ayuda con mi sitio.' },
+  { label: 'Otra consulta', text: 'Hola MordWave, tengo una consulta.' },
 ];
 ---
 
 <section id="contacto" class="section">
   <div class="container">
-    <div class="frame reveal">
-      <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
-      <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-
+    <div class="panel reveal">
       <div class="copy">
         <span class="eyebrow">Contacto</span>
         <h2 class="section-title">¿Tienes una idea? <span class="grad">Conversemos.</span></h2>
@@ -28,114 +37,139 @@ const channels = [
           Cuéntanos qué necesitas, qué te complica el día a día o qué te gustaría ver en Ñuble. Muchas de nuestras
           ideas nacen de conversaciones así.
         </p>
-        <a class="btn send" href={waLink()} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" set:html={waIcon} />
-          Escribir por WhatsApp
-        </a>
-        <p class="status"><i aria-hidden="true"></i>Respondemos en menos de 24 horas</p>
+
+        <ul class="channels">
+          {channels.map((c) => {
+            const inner = (
+              <>
+                <span class:list={['ico', { wa: c.wa }]} aria-hidden="true">
+                  {c.fill ? (
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" set:html={c.icon} />
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+                  )}
+                </span>
+                <span class="txt"><small>{c.label}</small><span>{c.value}</span></span>
+              </>
+            );
+            return (
+              <li>
+                {c.href ? (
+                  <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{inner}</a>
+                ) : (
+                  <div class="static">{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      <ul class="channels">
-        {channels.map((c) => (
-          <li class="cell">
-            <span class:list={['ico', { wa: c.wa }]} aria-hidden="true">
-              {c.fill ? (
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" set:html={c.icon} />
-              ) : (
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
-              )}
-            </span>
-            <h3>{c.label}</h3>
-            <p class="note">{c.note}</p>
-            {c.href ? (
-              <a class="val" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.value} <span aria-hidden="true">↗</span></a>
-            ) : (
-              <p class="val">{c.value}</p>
-            )}
-            {c.copy && (
-              <button type="button" class="copy-btn" data-copy={c.copy} aria-label={`Copiar ${c.copy}`}>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                <span>Copiar</span>
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
+      <!-- Ventana de chat -->
+      <div class="chat">
+        <div class="chat-head">
+          <span class="avatar"><Image src={icono} alt="" width={40} height={40} /><i aria-hidden="true"></i></span>
+          <div>
+            <strong>MordWave</strong>
+            <small>En línea · respondemos en menos de 24 h</small>
+          </div>
+          <svg class="wa-mark" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" set:html={waIcon} />
+        </div>
+
+        <div class="chat-body">
+          <p class="msg">¡Hola! 👋 Somos MordWave, de Chillán.</p>
+          <p class="msg">¿En qué te podemos ayudar? Elige una opción o escríbenos abajo.</p>
+          <ul class="replies" aria-label="Respuestas rápidas por WhatsApp">
+            {replies.map((r) => (
+              <li><a href={waLink(r.text)} target="_blank" rel="noopener">{r.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <form class="composer" action={`https://wa.me/${site.whatsapp}`} method="get" target="_blank" rel="noopener">
+          <label class="sr-only" for="wa-text">Tu mensaje para MordWave</label>
+          <input id="wa-text" name="text" type="text" placeholder="Escribe tu mensaje…" autocomplete="off" required maxlength="500" />
+          <button type="submit" aria-label="Enviar por WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>
+          </button>
+        </form>
+        <p class="hint">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* Recuadro con marcas "+" en las esquinas */
-  .frame {
-    position: relative; display: grid; border: 1px solid var(--color-line-strong);
-    background: radial-gradient(60% 80% at 0% 0%, rgb(139 108 255 / .10), transparent 70%), var(--color-surface);
+  .panel {
+    position: relative; display: grid; gap: 32px; align-items: center; padding: 40px 20px 20px; border-radius: 28px;
+    border: 1px solid var(--color-line-strong);
+    background:
+      radial-gradient(50% 70% at 90% 50%, rgb(37 211 102 / .08), transparent 70%),
+      radial-gradient(60% 60% at 0% 0%, rgb(139 108 255 / .14), transparent 70%),
+      var(--color-surface);
   }
-  @media (min-width: 960px) { .frame { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-  .corner { position: absolute; width: 17px; height: 17px; color: var(--color-fg); opacity: .7; }
-  .corner::before, .corner::after { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: currentColor; }
-  .corner::before { width: 17px; height: 1px; }
-  .corner::after { width: 1px; height: 17px; }
-  .tl { left: -9px; top: -9px; } .tr { right: -9px; top: -9px; } .bl { left: -9px; bottom: -9px; } .br { right: -9px; bottom: -9px; }
+  @media (min-width: 768px) { .panel { padding: 56px 48px; } }
+  @media (min-width: 980px) { .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; padding: 64px 56px; } }
 
-  .copy { padding: 40px 22px; }
-  @media (min-width: 768px) { .copy { padding: 56px 48px; } }
   .copy .section-title { font-size: clamp(34px, 4.4vw, 52px); text-wrap: balance; }
-  .send {
-    margin-top: 28px; min-height: 52px; padding: 0 26px; font-size: 16px; font-weight: 600; border-radius: 12px;
-    background: var(--color-wa); color: var(--color-wa-ink); box-shadow: 0 14px 40px -14px rgb(37 211 102 / .6);
-  }
-  .send:hover { background: #2fe072; }
-  @media (max-width: 520px) { .send { width: 100%; } }
-  .status { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; color: var(--color-muted); }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-ok); box-shadow: 0 0 0 0 rgb(62 224 143 / .6); animation: live 2s ease-out infinite; }
-  @keyframes live { to { box-shadow: 0 0 0 8px rgb(62 224 143 / 0); } }
 
-  /* Canales: celdas 2×2 separadas por líneas */
-  .channels { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-line-strong); }
-  @media (min-width: 960px) { .channels { border-top: 0; border-left: 1px solid var(--color-line-strong); } }
+  .channels { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   @media (max-width: 479px) { .channels { grid-template-columns: 1fr; } }
-  .cell { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 22px; transition: background-color .3s; }
-  .cell:hover { background: color-mix(in srgb, var(--color-tint) 3%, transparent); }
-  @media (min-width: 480px) {
-    .cell:nth-child(even) { border-left: 1px solid var(--color-line); }
-    .cell:nth-child(n + 3) { border-top: 1px solid var(--color-line); }
+  .channels a, .channels .static {
+    display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; border-radius: 14px;
+    border: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-canvas) 55%, transparent); transition: border-color .2s, background-color .2s;
   }
-  @media (max-width: 479px) { .cell + .cell { border-top: 1px solid var(--color-line); } }
-  @media (min-width: 768px) { .cell { padding: 32px 30px; } }
-  .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: var(--color-lavender); background: rgb(139 108 255 / .14); border: 1px solid rgb(139 108 255 / .25); }
-  .ico.wa { color: var(--color-wa); background: rgb(37 211 102 / .12); border-color: rgb(37 211 102 / .25); }
-  h3 { margin-top: 18px; font-size: 16px; font-weight: 600; }
-  .note { margin-top: 2px; font-size: 13.5px; color: var(--color-muted); }
-  .val { margin-top: auto; padding-top: 14px; font-size: 15px; font-weight: 500; color: var(--color-fg); overflow-wrap: anywhere; }
-  a.val { transition: color .2s; }
-  a.val span { color: var(--color-muted); transition: transform .25s var(--ease), color .2s; display: inline-block; }
-  a.val:hover { color: var(--color-lavender); }
-  a.val:hover span { transform: translate(2px, -2px); color: var(--color-lavender); }
+  .channels a:hover { border-color: rgb(139 108 255 / .45); background: rgb(139 108 255 / .08); }
+  .ico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--color-lavender); background: rgb(139 108 255 / .14); }
+  .ico.wa { color: var(--color-wa); background: rgb(37 211 102 / .12); }
+  .txt { min-width: 0; display: grid; font-size: 14px; }
+  .txt small { font-size: 12px; color: var(--color-muted); }
+  .txt > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .copy-btn {
-    position: absolute; top: 24px; right: 20px; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px;
-    border-radius: 8px; font: inherit; font-size: 12.5px; color: var(--color-muted); cursor: pointer;
-    background: transparent; border: 1px solid var(--color-line-strong); transition: color .2s, border-color .2s;
+  /* Ventana de chat */
+  .chat {
+    border-radius: 22px; overflow: hidden; border: 1px solid var(--color-line-strong);
+    background: var(--color-canvas); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7), 0 0 0 6px color-mix(in srgb, var(--color-tint) 3%, transparent);
   }
-  @media (min-width: 768px) { .copy-btn { top: 30px; right: 26px; } }
-  .copy-btn:hover { color: var(--color-fg); border-color: rgb(139 108 255 / .5); }
-  .copy-btn.done { color: var(--color-ok); border-color: rgb(62 224 143 / .5); }
+  .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--color-surface-2); border-bottom: 1px solid var(--color-line); }
+  .avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgb(139 108 255 / .16); }
+  .avatar img { width: 26px; height: 26px; }
+  .avatar i { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--color-ok); border: 2px solid var(--color-surface-2); }
+  .chat-head div { flex: 1; min-width: 0; display: grid; }
+  .chat-head strong { font-size: 15px; }
+  .chat-head small { font-size: 12px; color: var(--color-ok); }
+  .wa-mark { color: var(--color-wa); }
 
-  @media (prefers-reduced-motion: reduce) { .status i { animation: none; } }
+  .chat-body {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 16px 16px; min-height: 260px;
+    background-image: radial-gradient(color-mix(in srgb, var(--color-tint) 5%, transparent) 1px, transparent 1px); background-size: 16px 16px;
+  }
+  .msg {
+    max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; font-size: 14.5px; line-height: 1.45;
+    color: var(--color-fg); background: var(--color-surface-2); border: 1px solid var(--color-line);
+  }
+  .replies { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-self: stretch; }
+  .replies a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
+    color: var(--color-wa); border: 1px solid rgb(37 211 102 / .4); background: rgb(37 211 102 / .08);
+    transition: background-color .2s, color .2s, transform .25s var(--ease);
+  }
+  .replies a:hover { background: var(--color-wa); color: var(--color-wa-ink); transform: translateY(-1px); }
+
+  .composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--color-line); background: var(--color-surface); }
+  .composer input {
+    flex: 1; min-width: 0; height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; color: var(--color-fg);
+    background: var(--color-canvas); border: 1px solid var(--color-line-strong); outline: none; transition: border-color .2s;
+  }
+  .composer input::placeholder { color: var(--color-muted); }
+  .composer input:focus-visible { border-color: var(--color-wa); }
+  .composer button {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+    background: var(--color-wa); color: var(--color-wa-ink); transition: transform .2s var(--ease), background-color .2s;
+  }
+  .composer button:hover { background: #2fe072; transform: scale(1.05); }
+  .composer button:focus-visible { outline: 2px solid var(--color-lavender); outline-offset: 2px; }
+  .hint { padding: 0 16px 12px; font-size: 12px; color: var(--color-muted); background: var(--color-surface); }
+
+  @media (prefers-reduced-motion: reduce) { .replies a:hover, .composer button:hover { transform: none; } }
 </style>
-
-<script>
-  // Copiar el correo al portapapeles, con confirmación breve
-  document.querySelectorAll<HTMLButtonElement>('#contacto [data-copy]').forEach((btn) => {
-    const label = btn.querySelector('span')!;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy!);
-        label.textContent = 'Copiado';
-        btn.classList.add('done');
-        setTimeout(() => { label.textContent = 'Copiar'; btn.classList.remove('done'); }, 1800);
-      } catch { /* sin portapapeles: el enlace mailto sigue disponible */ }
-    });
-  });
-</script>
